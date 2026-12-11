@@ -39,7 +39,7 @@ export default function OrcePage() {
     orceItems.filter((i) => i.kind === 'gozlem').length >= 5 && orceItems.filter((i) => i.kind === 'yorum').length >= 5;
 
   const patch = useCallback(
-    (fn: (s: OrceStore) => OrceStore) => setStore((prev) => fn(prev ?? {})),
+    (fn: (s: OrceStore) => OrceStore) => setStore((prev) => ({ ...fn(prev ?? {}), updatedAt: new Date().toISOString() })),
     [setStore],
   );
 

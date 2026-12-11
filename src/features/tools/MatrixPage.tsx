@@ -62,8 +62,9 @@ function CoverBadge({ row }: { row: CoverageRow }) {
   return <StatusPill tone="danger" icon={<XCircle size={16} />}>{label}</StatusPill>;
 }
 
-function LoadBadge({ cell }: { cell: LoadCell }) {
-  const label = LOAD_LABEL[cell.status];
+/** `short`: dar tablo hücresi için kısaltılmış etiket (tam metin Uyarılar listesinde). */
+function LoadBadge({ cell, short = false }: { cell: LoadCell; short?: boolean }) {
+  const label = short && cell.status === 'fazla' ? 'Fazla yük (≤4)' : LOAD_LABEL[cell.status];
   if (cell.status === 'uygun') return <StatusPill tone="success" icon={<CheckCircle2 size={16} />}>{label}</StatusPill>;
   if (cell.status === 'sinirda') return <StatusPill tone="info" icon={<Info size={16} />}>{label}</StatusPill>;
   return <StatusPill tone="warning" icon={<AlertTriangle size={16} />}>{label}</StatusPill>;
@@ -446,7 +447,7 @@ export default function MatrixPage() {
             {model.load.map((cell) => (
               <td key={cell.exercise.id} className="mx-load">
                 <span className="tabular-nums mx-load__n">{cell.count}</span>
-                <LoadBadge cell={cell} />
+                <LoadBadge cell={cell} short />
               </td>
             ))}
             <td />

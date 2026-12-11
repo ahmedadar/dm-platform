@@ -170,7 +170,7 @@ export function MarkdownView({ source, className, resolveLink, wide }: MarkdownV
           const level = m ? evidenceLevelOf(m[1]) : null;
           if (m && level) {
             const label = m[1].trim();
-            return <EvidenceBadge level={level}>{STANDARD_LABELS.has(label) ? undefined : label}</EvidenceBadge>;
+            return <EvidenceBadge level={level} interactive>{STANDARD_LABELS.has(label) ? undefined : label}</EvidenceBadge>;
           }
         }
         return (

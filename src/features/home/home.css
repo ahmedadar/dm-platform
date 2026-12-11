@@ -7,9 +7,9 @@
 .home-start__alt { margin: 0; }
 
 .home-textlink {
-  display: inline-flex; align-items: center; gap: var(--space-1);
-  min-height: 44px; color: var(--accent); font-weight: 500;
+  display: inline-block; padding-block: 10px; color: var(--accent); font-weight: 500;
 }
+.home-textlink svg { display: inline; vertical-align: -0.18em; margin-inline-start: var(--space-1); }
 
 /* Devam / sıradaki adım bloğu: tek yüzey, iç içe kart yok */
 .home-block { display: flex; flex-direction: column; gap: var(--space-2); max-width: 44rem; }

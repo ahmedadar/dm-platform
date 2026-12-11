@@ -127,7 +127,7 @@ export default function CompetencyPage() {
                     {std && (
                       <Badge tone="accent">
                         <Target size={12} aria-hidden="true" />
-                        &nbsp;Rol standardı
+                        Rol standardı
                       </Badge>
                     )}
                   </p>

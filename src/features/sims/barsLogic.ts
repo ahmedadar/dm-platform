@@ -26,6 +26,8 @@ export interface BarsLast {
 export interface BarsStore {
   session?: BarsSession;
   last?: BarsLast;
+  /** Son etkinlik zamanı (ISO); "Kaldığın yerden devam et" sıralaması için. */
+  updatedAt?: string;
 }
 
 export type DiffLevel = 'same' | 'near' | 'far';

@@ -66,7 +66,7 @@ export default function BarsPage() {
   const enough = cases.length >= BARS_CASE_COUNT;
   const session = store.session;
 
-  const patch = useCallback((fn: (s: BarsStore) => BarsStore) => setStore((prev) => fn(prev ?? {})), [setStore]);
+  const patch = useCallback((fn: (s: BarsStore) => BarsStore) => setStore((prev) => ({ ...fn(prev ?? {}), updatedAt: new Date().toISOString() })), [setStore]);
 
   const start = () => {
     patch((prev) => ({ ...prev, session: createBarsSession(cases, params.get('yetkinlik')) }));
@@ -343,9 +343,16 @@ function PlayView({ session, cases, anchors, onToggleAnchors, patch, onExit }: P
             <p className="bars-locked" role="status">
               <CheckCircle2 size={16} aria-hidden="true" /> Puanın kilitlendi.
             </p>
-          ) : score === undefined ? (
-            <p className="bars-pick" role="status">Bir puan seç.</p>
-          ) : null}
+          ) : (
+            <>
+              {score === undefined && <p className="bars-pick" role="status">Bir puan seç.</p>}
+              <div className="f3-actionbar bars-actions">
+                <Button variant="primary" aria-disabled={score === undefined} onClick={compare}>
+                  Uzmanla karşılaştır
+                </Button>
+              </div>
+            </>
+          )}
         </Card>
       </div>
 
@@ -392,20 +399,13 @@ function PlayView({ session, cases, anchors, onToggleAnchors, patch, onExit }: P
               )}
             </dl>
           </details>
+          <div className="f3-actionbar bars-actions">
+            <Button variant="primary" icon={<ArrowRight size={18} aria-hidden="true" />} onClick={next}>
+              {isLast ? 'Profilimi gör' : 'Sonraki vaka'}
+            </Button>
+          </div>
         </Card>
       )}
-
-      <div className="f3-actionbar f3-actionbar--sticky bars-actions">
-        {compared ? (
-          <Button variant="primary" icon={<ArrowRight size={18} aria-hidden="true" />} onClick={next}>
-            {isLast ? 'Profilimi gör' : 'Sonraki vaka'}
-          </Button>
-        ) : (
-          <Button variant="primary" aria-disabled={score === undefined} onClick={compare}>
-            Uzmanla karşılaştır
-          </Button>
-        )}
-      </div>
     </>
   );
 }

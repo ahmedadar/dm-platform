@@ -86,7 +86,7 @@ export default function FeedbackPage() {
   const wantFocus = useRef(false);
   const mounted = useRef(false);
 
-  const patch = useCallback((fn: (s: FeedbackStore) => FeedbackStore) => setStore((prev) => fn(prev ?? {})), [setStore]);
+  const patch = useCallback((fn: (s: FeedbackStore) => FeedbackStore) => setStore((prev) => ({ ...fn(prev ?? {}), updatedAt: new Date().toISOString() })), [setStore]);
 
   useEffect(() => () => window.clearTimeout(timer.current), []);
 

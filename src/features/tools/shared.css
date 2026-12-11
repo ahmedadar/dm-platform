@@ -2,6 +2,10 @@
 
 .ui-btn[aria-disabled='true'] { opacity: 0.55; cursor: not-allowed; }
 .ui-btn[aria-disabled='true']:hover { background: revert-layer; }
+.ui-btn.ui-btn--primary[aria-disabled='true'],
+.ui-btn.ui-btn--primary[aria-disabled='true']:hover {
+  opacity: 1; background: var(--surface-2); color: var(--text-muted); border-color: var(--border-strong); cursor: not-allowed;
+}
 
 .f3-pill {
   display: inline-flex;

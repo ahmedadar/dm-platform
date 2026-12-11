@@ -35,6 +35,8 @@ export interface PathItem {
 export interface FeedbackStore {
   session?: { path: PathItem[]; scoreSaved?: boolean };
   last?: { at: string; openness: number; turns: number };
+  /** Son etkinlik zamanı (ISO); "Kaldığın yerden devam et" sıralaması için. */
+  updatedAt?: string;
 }
 
 export interface ReplayStep {

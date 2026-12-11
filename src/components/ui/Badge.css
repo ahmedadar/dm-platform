@@ -1,6 +1,7 @@
 .ui-badge {
   display: inline-flex;
   align-items: center;
+  gap: var(--space-1);
   padding: 2px var(--space-2);
   border: 1px solid transparent;
   border-radius: var(--radius-sm);
@@ -12,7 +13,7 @@
   vertical-align: baseline;
 }
 .ui-badge--neutral { background: var(--surface-2); color: var(--text-muted); border-color: var(--border); }
-.ui-badge--accent { background: var(--accent-soft); color: var(--accent); }
+.ui-badge--accent { background: var(--accent-soft); color: var(--accent); border-color: color-mix(in srgb, var(--accent) 28%, var(--surface)); }
 .ui-badge--success { background: var(--success-soft); color: var(--success); }
 .ui-badge--warning { background: var(--warning-soft); color: var(--warning); }
 .ui-badge--danger { background: var(--danger-soft); color: var(--danger); }
@@ -21,3 +22,31 @@
 .ui-badge--ev-standart { color: var(--ev-standart); background: color-mix(in srgb, var(--ev-standart) 12%, var(--surface)); border-color: color-mix(in srgb, var(--ev-standart) 35%, var(--surface)); }
 .ui-badge--ev-uygulayici { color: var(--ev-uygulayici); background: color-mix(in srgb, var(--ev-uygulayici) 12%, var(--surface)); border-color: color-mix(in srgb, var(--ev-uygulayici) 35%, var(--surface)); }
 .ui-badge--ev-sinirli { color: var(--ev-sinirli); background: color-mix(in srgb, var(--ev-sinirli) 12%, var(--surface)); border-color: color-mix(in srgb, var(--ev-sinirli) 35%, var(--surface)); }
+
+/* Makale içi etkileşimli kanıt rozeti */
+.ui-ev-wrap { position: relative; display: inline-block; vertical-align: baseline; }
+.ui-badge--btn { font: inherit; font-size: var(--fs-xs); font-weight: 600; line-height: 1.4; cursor: help; appearance: none; }
+.ui-badge--btn:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.ui-ev-tip {
+  position: absolute;
+  z-index: var(--z-sticky);
+  top: calc(100% + var(--space-1));
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  width: min(260px, 80vw);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow-2);
+  font-family: var(--font-sans);
+  font-size: var(--fs-sm);
+  font-weight: 400;
+  line-height: var(--lh-snug);
+  white-space: normal;
+  text-align: left;
+}
+.ui-ev-tip__link { color: var(--accent); font-weight: 600; text-decoration: underline; text-underline-offset: 0.18em; }

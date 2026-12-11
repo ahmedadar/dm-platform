@@ -39,6 +39,8 @@ export interface OrceSummary {
 export interface OrceStore {
   session?: OrceSession;
   last?: OrceSummary;
+  /** Son etkinlik zamanı (ISO); "Kaldığın yerden devam et" sıralaması için. */
+  updatedAt?: string;
 }
 
 /** Havuzdan 5 gözlem + 5 yorum çeker ve karıştırır. Yeterli not yoksa null. */

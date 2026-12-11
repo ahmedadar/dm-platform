@@ -5,12 +5,7 @@
 .mx-layout__matrix { min-width: 0; }
 @media (min-width: 1200px) {
   .mx-layout { grid-template-columns: minmax(300px, 340px) minmax(0, 1fr); }
-  .mx-layout__pick {
-    position: sticky;
-    top: var(--space-4);
-    max-height: calc(100dvh - var(--space-6));
-    overflow-y: auto;
-  }
+  /* Sol panel yapışkan/kaydırmalı değil: alt çerçeve asla kesilmez; uzun liste .mx-picklist içinde kayar */
 }
 
 .mx-panel {
@@ -40,7 +35,7 @@
 .mx-count-status--max { color: var(--warning); }
 .mx-max-live:empty { display: none; }
 .mx-why { font-size: var(--fs-sm); color: var(--text-muted); }
-.mx-why summary { cursor: pointer; min-height: 32px; display: flex; align-items: center; font-weight: 600; color: var(--accent); }
+.mx-why summary { cursor: pointer; display: list-item; padding-block: 10px; font-weight: 600; color: var(--accent); }
 .mx-why p { margin: var(--space-1) 0 0; }
 
 /* Seçili çipler */
@@ -49,12 +44,13 @@
   display: inline-flex;
   align-items: center;
   gap: var(--space-1);
-  padding-left: var(--space-3);
+  min-height: 32px;
+  padding-left: var(--space-2);
   border: 1px solid var(--accent);
   border-radius: var(--radius-sm);
   background: var(--accent-soft);
   color: var(--accent);
-  font-size: var(--fs-sm);
+  font-size: var(--fs-xs);
   font-weight: 600;
   min-width: 0;
 }
@@ -63,8 +59,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 44px;
-  min-height: 44px;
+  min-width: 36px;
+  min-height: 36px;
   padding: 0;
   border: 0;
   background: transparent;
@@ -73,11 +69,16 @@
 }
 .mx-selchip button:hover { background: color-mix(in srgb, var(--accent) 14%, transparent); }
 
+@media (max-width: 767px) {
+  .mx-selchip button { min-width: 44px; min-height: 44px; }
+}
+
 .mx-presets { display: flex; flex-wrap: wrap; gap: var(--space-2); }
 .mx-presets--center { justify-content: center; }
 
 .mx-picklist,
 .mx-exlist { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.mx-picklist { max-height: 16rem; overflow-y: auto; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
 .mx-picklist li,
 .mx-exlist li { min-height: 44px; display: flex; align-items: center; }
 .mx-picklist .ui-choice,
@@ -114,6 +115,8 @@
 .mx-grid tbody tr:nth-child(even) td { background: var(--bg); }
 .mx-grid tbody tr:hover td { background: var(--accent-soft); }
 .mx-grid__status { text-align: left !important; min-width: 200px; }
+.mx-grid thead th:not(.mx-grid__corner):not(.mx-grid__status),
+.mx-grid tfoot .mx-load { min-width: 7.5rem; }
 .mx-grid tfoot th,
 .mx-grid tfoot td { background: var(--surface-2); border-top: 1px solid var(--border-strong); }
 
@@ -148,7 +151,7 @@
 .mx-status { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-1); }
 .mx-fixnone { font-size: var(--fs-xs); color: var(--text-muted); }
 .mx-load { text-align: center; }
-.mx-load .f3-pill { margin-top: var(--space-1); white-space: normal; text-align: left; }
+.mx-load .f3-pill { margin-top: var(--space-1); white-space: normal; max-width: 100%; justify-content: center; text-align: center; }
 .mx-load__n { font-family: var(--font-mono); font-weight: 500; display: block; }
 
 /* Uyarılar */

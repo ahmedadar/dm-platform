@@ -5,11 +5,11 @@
   flex-direction: column;
   gap: var(--space-4);
   max-width: 860px;
-  padding: var(--space-5);
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-1);
+  /* QuizView ile aynı tek katman: dış kutu yok, içerik doğrudan sayfa zemininde */
+  padding: 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
 }
 .orce-intro { margin: 0; max-width: var(--measure); }
 .orce-top { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); }
@@ -124,7 +124,6 @@
 .orce-missed__meta { margin: var(--space-2) 0 0; }
 
 @media (max-width: 767px) {
-  .orce-card { padding: var(--space-4); border-radius: var(--radius-md); box-shadow: none; }
   .orce-choices,
   .orce-options { grid-template-columns: minmax(0, 1fr); }
   .orce-choice { min-height: 56px; }

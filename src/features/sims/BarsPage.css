@@ -42,8 +42,11 @@
 .bars-evlist li::marker { font-family: var(--font-mono); color: var(--text-muted); }
 
 .bars-scorecard { display: flex; flex-direction: column; gap: var(--space-3); }
-.bars-opt { min-height: 52px; padding: var(--space-2) var(--space-3); border: 1px solid var(--border); border-radius: var(--radius-md); align-items: flex-start; }
-.bars-opt--on { border-color: var(--accent); background: var(--accent-soft); }
+/* Tek katman: bitişik satır listesi (CompetencyPage .bars-ladder gibi), kutu içinde kutu yok */
+.bars-scorecard .ui-fieldset__items { gap: 0; }
+.bars-opt { min-height: 52px; padding: var(--space-3) var(--space-2); border: 0; border-top: 1px solid var(--border); border-radius: 0; align-items: flex-start; }
+.bars-opt:first-child { border-top: 0; }
+.bars-opt--on { background: var(--accent-soft); outline: 2px solid var(--accent); outline-offset: -2px; }
 .bars-opt .ui-choice__label { min-width: 0; flex: 1; }
 .bars-opt .ui-choice__desc { color: var(--text); font-size: var(--fs-sm); }
 .bars-opt__row { display: flex; align-items: center; gap: var(--space-3); }
@@ -60,12 +63,12 @@
 .bars-result__diff { display: flex; flex-direction: column; gap: var(--space-1); align-items: flex-start; }
 .bars-dir { margin: 0; font-size: var(--fs-sm); }
 .bars-rationale { margin: 0; max-width: var(--measure); }
-.bars-anchors summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-weight: 600; color: var(--accent); }
+.bars-anchors summary { cursor: pointer; display: list-item; padding-block: 10px; min-height: 44px; font-weight: 600; color: var(--accent); }
 .bars-anchors dl { margin: 0; display: flex; flex-direction: column; gap: var(--space-1); max-width: var(--measure); }
 .bars-anchors dt { font-weight: 600; margin-top: var(--space-2); }
 .bars-anchors dd { margin: 0; font-size: var(--fs-sm); color: var(--text-muted); }
 
-.bars-actions { margin-top: var(--space-2); }
+.bars-actions { margin-top: var(--space-1); }
 
 /* Profil */
 .bars-profile { display: flex; flex-direction: column; gap: var(--space-4); margin-bottom: var(--space-4); }

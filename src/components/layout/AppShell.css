@@ -54,10 +54,10 @@
 .nav-link {
   display: flex; align-items: center; gap: var(--space-3); min-height: 40px;
   padding: var(--space-2) var(--space-3); border-radius: var(--radius-md);
-  color: var(--text); text-decoration: none; font-weight: 500;
+  color: var(--text); text-decoration: none; font-weight: 500; border: 1px solid transparent;
 }
 .nav-link:hover { background: var(--surface-2); }
-.nav-link[aria-current='page'] { background: var(--accent-soft); color: var(--accent); font-weight: 700; box-shadow: inset 3px 0 0 var(--accent); }
+.nav-link[aria-current='page'] { background: var(--accent-soft); color: var(--accent); font-weight: 700; border-color: color-mix(in srgb, var(--accent) 28%, var(--surface)); }
 .nav-link--sub { padding-left: var(--space-8); min-height: 36px; font-size: var(--fs-sm); }
 .nav-group-title {
   display: flex; align-items: center; gap: var(--space-3); margin: var(--space-2) 0 var(--space-1);

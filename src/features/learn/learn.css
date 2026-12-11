@@ -2,8 +2,9 @@
 
 /* ---------- /ogren ---------- */
 .learn .ui-page-header { margin-bottom: var(--space-6); }
-.learn-list { list-style: none; margin: 0; padding: 0; max-width: 52rem; border-top: 1px solid var(--border); }
-.learn-row { border-bottom: 1px solid var(--border); }
+.learn-list { list-style: none; margin: 0; padding: 0; max-width: 52rem; }
+/* Ayırıcı yalnızca ardışık standart satırlar arasında (yetim üst çizgi yok) */
+.learn-row:not(.learn-row--rec) + .learn-row:not(.learn-row--rec) { border-top: 1px solid var(--border); }
 .learn-row__link {
   display: grid; grid-template-columns: 2.5rem minmax(0, 1fr) auto; gap: var(--space-4); align-items: start;
   padding: var(--space-4) var(--space-2); color: var(--text); text-decoration: none; border-radius: var(--radius-sm);
@@ -26,6 +27,7 @@
   margin: var(--space-3) 0; padding: var(--space-5) var(--space-4);
   background: var(--accent-soft); border: 1px solid var(--accent); border-radius: var(--radius-lg);
 }
+.learn-row--rec .ui-badge--accent { background: var(--surface); }
 .learn-row--rec .learn-row__no { color: var(--accent); font-size: var(--fs-3xl); }
 .learn-row--rec .learn-row__title { font-size: var(--fs-2xl); }
 .learn-row--rec .learn-row__meta { color: var(--text); }
@@ -41,7 +43,7 @@
 .lvl-meta span { display: inline-flex; align-items: center; gap: var(--space-2); }
 .lvl-section > h2 { margin-bottom: var(--space-3); }
 .lvl-goals__list, .lvl-goals ul { margin: 0; padding-left: var(--space-5); display: flex; flex-direction: column; gap: var(--space-2); max-width: var(--measure); }
-.lvl-goals summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-family: var(--font-display); font-weight: 600; font-size: var(--fs-xl); }
+.lvl-goals summary { cursor: pointer; min-height: 44px; display: list-item; padding-block: 10px; font-family: var(--font-display); font-weight: 600; font-size: var(--fs-xl); }
 .lvl-goals[open] summary { margin-bottom: var(--space-2); }
 
 .lvl-rows { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--border); }
