@@ -35,6 +35,7 @@ export const NAV: NavGroup[] = [
     icon: PenLine,
     children: [
       { label: 'Vakalar', to: '/vakalar' },
+      { label: 'Role-Play Atölyesi', to: '/pratik/roleplay' },
       { label: 'ORCE Stüdyosu', to: '/pratik/orce' },
       { label: 'BARS Arenası', to: '/pratik/bars' },
       { label: 'Geri Bildirim', to: '/pratik/geri-bildirim' },

@@ -148,3 +148,94 @@ export interface DecisionOutcome {
   description: string;
   nextSteps: string[];
 }
+
+// ---- Role-Play versiyonları, senaryoları ve role özgü vaka analizleri ----
+
+export type TargetRole = 'istasyon-sefi' | 'is-analisti';
+export type RolePlayVersionId = 'kocluk' | 'muzakere' | 'yukariya-etki' | 'kriz';
+
+export interface RolePlayVersion {
+  id: RolePlayVersionId;
+  name: string;
+  nameEn: string;
+  purpose: string;
+  dynamics: string;
+  whenToUse: string;
+  traps: string[];
+}
+
+export interface RolePlayTurnOption {
+  label: string;
+  level: 'guclu' | 'orta' | 'zayif';
+  barsBand: '4–5' | '3' | '1–2';
+  feedback: string;
+}
+
+export interface RolePlayTurn {
+  id: string;
+  minute: string;
+  counterpartLine: string;
+  options: RolePlayTurnOption[];
+  modelReply: string;
+}
+
+export interface RolePlayScenario {
+  id: string;
+  title: string;
+  role: TargetRole;
+  roleLabel: string;
+  versionId: RolePlayVersionId;
+  duration: string;
+  difficulty: 'Orta' | 'Zor';
+  competencyIds: string[];
+  summary: string;
+  candidateBrief: {
+    yourRole: string;
+    counterpart: string;
+    context: string;
+    facts: string[];
+    tasks: string[];
+  };
+  rolePlayerGuide: {
+    openingTone: string;
+    hiddenInfo: string;
+    objections: { minute: string; line: string }[];
+    conditionalRules: string[];
+  };
+  practiceTurns: RolePlayTurn[];
+  modelAnswer: {
+    strongFlow: { stage: string; sampleLine: string; whyItWorks: string }[];
+    weakExamples: { badLine: string; trap: string; whyLowScore: string }[];
+    assessorChecklist: string[];
+  };
+}
+
+export interface RoleCaseTable {
+  caption: string;
+  headers: string[];
+  rows: string[][];
+}
+
+export interface RoleCaseStudy {
+  id: string;
+  title: string;
+  role: TargetRole;
+  roleLabel: string;
+  duration: string;
+  competencyIds: string[];
+  summary: string;
+  context: string;
+  dataTable: RoleCaseTable;
+  constraints: string[];
+  tasks: string[];
+  modelAnswer: {
+    executiveSummary: string;
+    rootCauses: string[];
+    prioritizedDecisions: { decision: string; rationale: string; tradeoff: string }[];
+    roadmap: { phase: string; actions: string; ownerOrMetric: string }[];
+    qaResponses: { question: string; strongAnswer: string; weakTrap: string }[];
+    weakTraps: string[];
+    rubric: string[];
+  };
+}
+

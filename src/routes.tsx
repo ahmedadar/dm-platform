@@ -18,8 +18,11 @@ const TemplatePage = lazy(() => import('./features/templates/TemplatePage'));
 const GlossaryPage = lazy(() => import('./features/glossary/GlossaryPage'));
 const CasesPage = lazy(() => import('./features/cases/CasesPage'));
 const CasePage = lazy(() => import('./features/cases/CasePage'));
+const RoleCasePage = lazy(() => import('./features/cases/RoleCasePage'));
 const MatrixPage = lazy(() => import('./features/tools/MatrixPage'));
 const DecisionPage = lazy(() => import('./features/tools/DecisionPage'));
+const RolePlaysPage = lazy(() => import('./features/roleplays/RolePlaysPage'));
+const RolePlayDetailPage = lazy(() => import('./features/roleplays/RolePlayDetailPage'));
 const OrcePage = lazy(() => import('./features/sims/OrcePage'));
 const BarsPage = lazy(() => import('./features/sims/BarsPage'));
 const FeedbackPage = lazy(() => import('./features/sims/FeedbackPage'));
@@ -34,6 +37,7 @@ export function AppRoutes() {
         <Route path="ogren" element={<LearnPage />} />
         <Route path="ogren/:levelId" element={<LevelPage />} />
         <Route path="vakalar" element={<CasesPage />} />
+        <Route path="vakalar/rol/:id" element={<RoleCasePage />} />
         <Route path="vakalar/:id" element={<CasePage />} />
 
         {/* F1 — İçerik */}
@@ -50,6 +54,8 @@ export function AppRoutes() {
         {/* F3 — Araç & Simülasyon */}
         <Route path="araclar/matris" element={<MatrixPage />} />
         <Route path="araclar/dm-gerekli-mi" element={<DecisionPage />} />
+        <Route path="pratik/roleplay" element={<RolePlaysPage />} />
+        <Route path="pratik/roleplay/:id" element={<RolePlayDetailPage />} />
         <Route path="pratik/orce" element={<OrcePage />} />
         <Route path="pratik/bars" element={<BarsPage />} />
         <Route path="pratik/geri-bildirim" element={<FeedbackPage />} />

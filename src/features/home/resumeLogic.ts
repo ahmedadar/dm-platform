@@ -1,5 +1,5 @@
 // Ana sayfa karar mantığı (UX-SPEC §2.2 / §2.3). Saf fonksiyonlar: girdi `ProgressInput`, çıktı öneri.
-import { articles, cases, feedbackTree, getCase, levels } from '../../data';
+import { articles, cases, feedbackTree, getCase, getRoleCase, getRolePlayScenario, levels, roleCases, rolePlayScenarios } from '../../data';
 import {
   getQuizScores,
   getReadArticles,
@@ -18,6 +18,8 @@ import type {
   OrceRecord,
   QuizRecord,
   ReadRecord,
+  RoleCaseRecord,
+  RolePlayRecord,
 } from '../learn/records';
 
 /** Bir seviye bu skor ve üstüyle "tamamlandı" sayılır (N2: best < 4/5 → tekrar). */
@@ -47,6 +49,8 @@ export interface ProgressInput {
   feedback: FeedbackRecord | null;
   matrix: MatrixRecord | null;
   decision: DecisionRecord | null;
+  roleplays?: Record<string, RolePlayRecord | null | undefined>;
+  roleCases?: Record<string, RoleCaseRecord | null | undefined>;
   simScores: Record<string, Pick<SimScore, 'at'> | undefined>;
 }
 
@@ -63,6 +67,8 @@ export function emptyProgressInput(now = Date.now()): ProgressInput {
     feedback: null,
     matrix: null,
     decision: null,
+    roleplays: {},
+    roleCases: {},
     simScores: {},
   };
 }
@@ -73,6 +79,12 @@ export function readProgressInput(now = Date.now(), snapshot?: Pick<ProgressSnap
   for (const l of levels) input.quiz[l.id] = readStorage<QuizRecord | null>('quiz:' + l.id, null);
   for (const a of articles) input.reads[a.slug] = readStorage<ReadRecord | null>('read:' + a.slug, null);
   for (const { id } of cases) input.cases[id] = readStorage<CaseRecord | null>('case:' + id, null);
+  for (const s of rolePlayScenarios) {
+    if (input.roleplays) input.roleplays[s.id] = readStorage<RolePlayRecord | null>('rp:' + s.id, null);
+  }
+  for (const rc of roleCases) {
+    if (input.roleCases) input.roleCases[rc.id] = readStorage<RoleCaseRecord | null>('rcase:' + rc.id, null);
+  }
   input.orce = readStorage<OrceRecord | null>('orce', null);
   input.bars = readStorage<BarsRecord | null>('bars', null);
   input.feedback = readStorage<FeedbackRecord | null>('feedback', null);
@@ -218,6 +230,26 @@ export function collectResumeCandidates(input: ProgressInput): ResumeCandidate[]
     }
   }
 
+  // C — bitmemiş Role-Play pratiği / hazırlık notu
+  for (const [id, r] of Object.entries(input.roleplays ?? {})) {
+    if (!r) continue;
+    const scenario = getRolePlayScenario(id);
+    const totalTurns = scenario?.practiceTurns.length ?? 3;
+    const doneTurns = Object.keys(r.turnAnswers ?? {}).length;
+    const hasNotes = typeof r.prepNotes === 'string' && r.prepNotes.trim() !== '';
+    if ((doneTurns >= 1 && doneTurns < totalTurns) || (doneTurns === 0 && hasNotes)) {
+      out.push({
+        kind: 'sim',
+        title:
+          doneTurns > 0
+            ? `Role-Play: ${scenario?.title ?? id} · ${doneTurns}/${totalTurns} tur`
+            : `Role-Play: ${scenario?.title ?? id} · hazırlık notun var`,
+        to: `/pratik/roleplay/${id}`,
+        updatedAt: parseTime(r.updatedAt),
+      });
+    }
+  }
+
   // B — makale (okunmadı ve %5–95)
   for (const a of articles) {
     const r = input.reads[a.slug];
@@ -232,6 +264,16 @@ export function collectResumeCandidates(input: ProgressInput): ResumeCandidate[]
   for (const [id, r] of Object.entries(input.cases)) {
     if (r && !r.revealed && typeof r.notes === 'string' && r.notes.trim() !== '') {
       out.push({ kind: 'case', title: `Vaka: ${getCase(id)?.title ?? id} · notların hazır`, to: `/vakalar/${id}`, updatedAt: parseTime(r.updatedAt) });
+    }
+  }
+  for (const [id, r] of Object.entries(input.roleCases ?? {})) {
+    if (r && !r.revealed && typeof r.notes === 'string' && r.notes.trim() !== '') {
+      out.push({
+        kind: 'case',
+        title: `Rol Vakası: ${getRoleCase(id)?.title ?? id} · çözüm taslağın hazır`,
+        to: `/vakalar/rol/${id}`,
+        updatedAt: parseTime(r.updatedAt),
+      });
     }
   }
 

@@ -83,6 +83,20 @@ export interface DecisionRecord {
   updatedAt?: string;
 }
 
+export interface RolePlayRecord {
+  prepNotes?: string;
+  turnAnswers?: Record<string, number>;
+  checkedChecklist?: number[];
+  updatedAt?: string;
+}
+
+export interface RoleCaseRecord {
+  notes?: string;
+  revealed?: boolean;
+  checkedRubric?: number[];
+  updatedAt?: string;
+}
+
 /** Kayıt değişimini (bu sekme veya başka sekme) izleyip yeniden okumayı tetikleyen sayaç. */
 export function useStorageTick(): number {
   const [tick, setTick] = useState(0);

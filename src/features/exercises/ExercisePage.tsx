@@ -42,7 +42,21 @@ export default function ExercisePage() {
       <Breadcrumb
         items={[{ label: 'Kütüphane', to: '/kutuphane' }, { label: 'Egzersizler', to: '/egzersizler' }, { label: e.name }]}
       />
-      <PageHeader title={e.name} lead={e.nameEn} />
+      <PageHeader
+        title={e.name}
+        lead={e.nameEn}
+        actions={
+          e.id === 'rol' ? (
+            <LinkButton variant="primary" to="/pratik/roleplay">
+              Role-Play Atölyesi'nde 6 senaryoyu incele
+            </LinkButton>
+          ) : e.id === 'vaka' ? (
+            <LinkButton variant="primary" to="/vakalar">
+              İstasyon Şefi ve İş Analisti vaka örneklerini incele
+            </LinkButton>
+          ) : undefined
+        }
+      />
 
       <dl className="ex-strip">
         <div>

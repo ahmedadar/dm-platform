@@ -276,4 +276,14 @@ describe('getEntrySummaries', () => {
     expect(rows[2].progress).toBe('1/3 simülasyon denendi');
     expect(rows[3].progress).toBe('Matris taslağın var');
   });
+
+  it('role-play ve rol vakası yarım işleri devam adayı olur', () => {
+    const input = emptyProgressInput(NOW);
+    input.roleplays = { 'rp-istasyon-emniyet-baski': { turnAnswers: { 'rp1-t1': 0 }, updatedAt: T } };
+    expect(getResumeCandidate(input)?.to).toBe('/pratik/roleplay/rp-istasyon-emniyet-baski');
+
+    const input2 = emptyProgressInput(NOW);
+    input2.roleCases = { 'rc-istasyon-otp-donusum': { notes: 'Kök neden taslağı', revealed: false, updatedAt: T } };
+    expect(getResumeCandidate(input2)?.to).toBe('/vakalar/rol/rc-istasyon-otp-donusum');
+  });
 });

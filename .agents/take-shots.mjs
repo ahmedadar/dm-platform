@@ -71,9 +71,26 @@ async function captureScreen(browser, baseUrl, spec) {
       await page.waitForTimeout(350);
     }
   }
+  if (spec.clickTab) {
+    const tab = page.getByRole('tab', { name: spec.clickTab }).first();
+    if (await tab.count()) {
+      await tab.click();
+      await page.waitForTimeout(250);
+    }
+  }
+  if (spec.clickSecondButton) {
+    const btn2 = page.getByRole('button', { name: spec.clickSecondButton }).first();
+    if (await btn2.count()) {
+      await btn2.click();
+      await page.waitForTimeout(250);
+    }
+  }
 
-  // Wait for fonts to load
-  await page.evaluate(() => document.fonts?.ready);
+  // Wait for fonts to load and reset scroll before fullPage screenshot
+  await page.evaluate(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    return document.fonts?.ready;
+  });
   await page.waitForTimeout(150);
 
   const metrics = await page.evaluate(() => ({
@@ -159,6 +176,43 @@ async function main() {
       route: '/#/pratik/bars',
       viewport: mobile,
       clickButton: /Başla/i,
+      fullPage: true,
+    },
+    { file: 'roleplays-desktop.png', route: '/#/pratik/roleplay', viewport: desktop, fullPage: true },
+    {
+      file: 'roleplay-detail-desktop.png',
+      route: '/#/pratik/roleplay/rp-istasyon-emniyet-baski',
+      viewport: desktop,
+      clickTab: /İnteraktif Pratik/i,
+      fullPage: true,
+    },
+    {
+      file: 'roleplay-model-desktop.png',
+      route: '/#/pratik/roleplay/rp-ba-kapsam-kaymasi',
+      viewport: desktop,
+      clickTab: /Model Cevaplar/i,
+      fullPage: true,
+    },
+    {
+      file: 'roleplay-detail-mobile.png',
+      route: '/#/pratik/roleplay/rp-istasyon-emniyet-baski',
+      viewport: mobile,
+      clickTab: /İnteraktif Pratik/i,
+      fullPage: true,
+    },
+    { file: 'cases-desktop.png', route: '/#/vakalar', viewport: desktop, fullPage: true },
+    {
+      file: 'rolecase-desktop.png',
+      route: '/#/vakalar/rol/rc-istasyon-otp-donusum',
+      viewport: desktop,
+      clickButton: /Örnek model cevabı göster/i,
+      clickSecondButton: /Yine de göster/i,
+      fullPage: true,
+    },
+    {
+      file: 'rolecase-mobile.png',
+      route: '/#/vakalar/rol/rc-ba-gereksinim-oncelik',
+      viewport: mobile,
       fullPage: true,
     },
   ];

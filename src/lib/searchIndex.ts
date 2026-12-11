@@ -1,6 +1,6 @@
 // Global arama dizini. Veri dosyaları paralel yazıldığı için import.meta.glob ile güvenli toplanır;
 // dosya yoksa ilgili tür sessizce boş kalır.
-export type SearchKind = 'makale' | 'yetkinlik' | 'egzersiz' | 'terim';
+export type SearchKind = 'makale' | 'yetkinlik' | 'egzersiz' | 'terim' | 'roleplay' | 'vaka';
 
 export interface SearchEntry {
   kind: SearchKind;
@@ -17,10 +17,19 @@ export const KIND_LABELS: Record<SearchKind, string> = {
   yetkinlik: 'Yetkinlik',
   egzersiz: 'Egzersiz',
   terim: 'Sözlük',
+  roleplay: 'Role-Play',
+  vaka: 'Vaka',
 };
 
 const modules = import.meta.glob(
-  ['../data/articles.ts', '../data/competencies.ts', '../data/exercises.ts', '../data/glossary.ts'],
+  [
+    '../data/articles.ts',
+    '../data/competencies.ts',
+    '../data/exercises.ts',
+    '../data/glossary.ts',
+    '../data/roleplays.ts',
+    '../data/roleCases.ts',
+  ],
   { eager: true },
 ) as Record<string, Record<string, unknown>>;
 
@@ -62,6 +71,16 @@ export function getSearchIndex(): SearchEntry[] {
   }
   for (const g of listFrom('glossary.ts', 'glossary')) {
     if (str(g.tr)) out.push(entry('terim', str(g.tr), str(g.en), `/sozluk?q=${encodeURIComponent(str(g.tr))}`, `${str(g.en)} ${str(g.definition)}`));
+  }
+  for (const rp of listFrom('roleplays.ts', 'rolePlayScenarios')) {
+    if (str(rp.id) && str(rp.title)) {
+      out.push(entry('roleplay', str(rp.title), str(rp.roleLabel), `/pratik/roleplay/${str(rp.id)}`, `${str(rp.roleLabel)} ${str(rp.summary)}`));
+    }
+  }
+  for (const rc of listFrom('roleCases.ts', 'roleCases')) {
+    if (str(rc.id) && str(rc.title)) {
+      out.push(entry('vaka', str(rc.title), str(rc.roleLabel), `/vakalar/rol/${str(rc.id)}`, `${str(rc.roleLabel)} ${str(rc.summary)}`));
+    }
   }
   cache = out;
   return out;

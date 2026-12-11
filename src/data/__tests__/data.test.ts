@@ -17,10 +17,16 @@ import {
   getCompetency,
   getExercise,
   getLevel,
+  getRoleCase,
+  getRolePlayScenario,
+  getRolePlayVersion,
   getTemplate,
   glossary,
   levels,
   orceItems,
+  roleCases,
+  rolePlayScenarios,
+  rolePlayVersions,
   templates,
 } from '../index';
 
@@ -208,6 +214,55 @@ describe('yardımcılar', () => {
     expect(getLevel('ileri')?.quiz).toHaveLength(5);
     expect(getCase(cases[0].id)).toBeDefined();
     expect(getTemplate('wash-up')?.no).toBe(5);
+    expect(getRolePlayVersion('kocluk')?.id).toBe('kocluk');
+    expect(getRolePlayScenario('rp-istasyon-emniyet-baski')).toBeDefined();
+    expect(getRoleCase('rc-istasyon-otp-donusum')).toBeDefined();
     expect(getCompetency('yok')).toBeUndefined();
+  });
+});
+
+describe('role-play versiyonları ve senaryoları', () => {
+  it('4 versiyon ve 6 senaryo (3 istasyon şefi, 3 iş analisti)', () => {
+    expect(rolePlayVersions).toHaveLength(4);
+    expect(rolePlayScenarios).toHaveLength(6);
+    expect(rolePlayScenarios.filter((s) => s.role === 'istasyon-sefi')).toHaveLength(3);
+    expect(rolePlayScenarios.filter((s) => s.role === 'is-analisti')).toHaveLength(3);
+    expect(new Set(rolePlayScenarios.map((s) => s.id)).size).toBe(6);
+  });
+
+  it('her senaryoda geçerli versiyon, geçerli yetkinlikler, 3 pratik turu ve model cevap bulunur', () => {
+    for (const s of rolePlayScenarios) {
+      expect(getRolePlayVersion(s.versionId), s.id).toBeDefined();
+      expect(s.competencyIds.length, s.id).toBeGreaterThanOrEqual(3);
+      for (const cid of s.competencyIds) expect(getCompetency(cid), `${s.id} -> ${cid}`).toBeDefined();
+      expect(s.practiceTurns, s.id).toHaveLength(3);
+      for (const t of s.practiceTurns) {
+        expect(t.options, `${s.id}/${t.id}`).toHaveLength(3);
+        const lvls = new Set(t.options.map((o) => o.level));
+        expect(lvls, `${s.id}/${t.id}`).toEqual(new Set(['guclu', 'orta', 'zayif']));
+      }
+      expect(s.modelAnswer.strongFlow).toHaveLength(4);
+      expect(s.modelAnswer.weakExamples.length).toBeGreaterThanOrEqual(3);
+      expect(s.modelAnswer.assessorChecklist).toHaveLength(5);
+    }
+  });
+});
+
+describe('rol vakaları', () => {
+  it('4 rol vakası (2 istasyon şefi, 2 iş analisti) ve tutarlı tablolar', () => {
+    expect(roleCases).toHaveLength(4);
+    expect(roleCases.filter((c) => c.role === 'istasyon-sefi')).toHaveLength(2);
+    expect(roleCases.filter((c) => c.role === 'is-analisti')).toHaveLength(2);
+    expect(new Set(roleCases.map((c) => c.id)).size).toBe(4);
+    for (const rc of roleCases) {
+      for (const cid of rc.competencyIds) expect(getCompetency(cid), `${rc.id} -> ${cid}`).toBeDefined();
+      expect(rc.dataTable.headers.length, rc.id).toBeGreaterThanOrEqual(3);
+      for (const row of rc.dataTable.rows) {
+        expect(row.length, `${rc.id} tablo satırı`).toBe(rc.dataTable.headers.length);
+      }
+      expect(rc.modelAnswer.qaResponses).toHaveLength(3);
+      expect(rc.modelAnswer.rubric).toHaveLength(5);
+      expect(rc.modelAnswer.weakTraps.length).toBeGreaterThanOrEqual(3);
+    }
   });
 });
