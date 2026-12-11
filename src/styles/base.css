@@ -1,0 +1,3 @@
+/* GEÇİCİ — AGY Tasarım agentı üzerine yazacak (reset, tipografi, tarayıcı yüzeyleri). */
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font-sans); line-height: var(--lh-body); }
