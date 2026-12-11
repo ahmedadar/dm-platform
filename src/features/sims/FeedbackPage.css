@@ -1,0 +1,132 @@
+/* Geri Bildirim Görüşmesi */
+
+.fb-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  max-width: 860px;
+  padding: var(--space-5);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-1);
+}
+.fb-intro { margin: 0; max-width: var(--measure); }
+
+.fb-bar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  max-width: 860px;
+  margin-bottom: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+.fb-bar__top { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-5); }
+.fb-bar__title { font-size: var(--fs-lg); font-family: var(--font-sans); font-weight: 600; letter-spacing: 0; }
+.fb-bar__meter { display: flex; align-items: center; gap: var(--space-3); flex: 1 1 260px; min-width: 0; }
+.fb-bar__label { font-weight: 600; white-space: nowrap; }
+.fb-bar__num { font-family: var(--font-mono); font-size: var(--fs-sm); color: var(--text-muted); }
+.fb-meter { position: relative; flex: 1; min-width: 80px; height: 12px; border: 1px solid var(--border-strong); border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+.fb-meter__fill { height: 100%; background: var(--accent); transition: width var(--dur-base) var(--ease-out); }
+.fb-bar__tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2) var(--space-4); }
+
+.fb-chat { display: flex; flex-direction: column; gap: var(--space-4); max-width: 860px; margin-bottom: var(--space-4); }
+.fb-turn { display: flex; flex-direction: column; gap: var(--space-3); }
+.fb-msg {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  max-width: min(640px, 100%);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+.fb-msg--p { align-self: flex-start; border-top-left-radius: var(--radius-sm); }
+.fb-msg--me { align-self: flex-end; border-top-right-radius: var(--radius-sm); background: var(--accent-soft); border-color: var(--accent); }
+.fb-msg__who { display: flex; align-items: center; gap: var(--space-1); margin: 0; font-size: var(--fs-sm); font-weight: 600; color: var(--text-muted); }
+.fb-msg--me .fb-msg__who { color: var(--accent); }
+.fb-msg__text { margin: 0; overflow-wrap: anywhere; }
+.fb-msg__meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); }
+.fb-msg__note { margin: 0; padding: var(--space-2) var(--space-3); border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface); font-size: var(--fs-sm); color: var(--text); }
+.fb-coachbtn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: 44px;
+  padding: 0 var(--space-2);
+  border: 0;
+  background: transparent;
+  color: var(--accent);
+  font-weight: 600;
+  font-size: var(--fs-sm);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+.fb-chev { transition: transform var(--dur-fast) var(--ease-out); }
+.fb-chev--open { transform: rotate(180deg); }
+.fb-typing { color: var(--text-muted); font-style: italic; }
+
+.fb-composer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  max-width: 860px;
+  padding: var(--space-4);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-1);
+}
+.fb-opt { padding: var(--space-2) var(--space-3); border: 1px solid var(--border); border-radius: var(--radius-md); min-height: 52px; align-items: center; }
+.fb-opt--on { border-color: var(--accent); background: var(--accent-soft); }
+.fb-opt .ui-choice__label { min-width: 0; flex: 1; }
+.fb-opt__row { display: flex; align-items: flex-start; gap: var(--space-3); }
+.fb-opt__row > span:last-child { min-width: 0; overflow-wrap: anywhere; }
+.fb-composer__act { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
+.fb-composer__hint { font-size: var(--fs-sm); color: var(--text-muted); }
+
+.fb-end__title { font-size: var(--fs-2xl); }
+.fb-end__title:focus { outline: none; }
+.fb-end__open { display: flex; align-items: center; gap: var(--space-2); margin: 0; font-weight: 600; }
+.fb-h3 { font-size: var(--fs-lg); font-family: var(--font-sans); font-weight: 600; letter-spacing: 0; }
+.fb-rubric,
+.fb-path { display: flex; flex-direction: column; gap: var(--space-3); padding-top: var(--space-4); border-top: 1px solid var(--border); align-items: flex-start; }
+.fb-rubric ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-3); width: 100%; }
+.fb-rubric li { display: flex; flex-direction: column; gap: var(--space-1); }
+.fb-rubric__r { display: inline-flex; align-items: center; gap: var(--space-1); font-weight: 600; font-size: var(--fs-sm); }
+.fb-rubric__r--gosterdin { color: var(--success); }
+.fb-rubric__r--kismen { color: var(--warning); }
+.fb-rubric__r--gosteremedin { color: var(--danger); }
+.fb-rubric__r--firsat-yok { color: var(--text-muted); }
+.fb-path ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-4); width: 100%; }
+.fb-path__t { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin: 0 0 var(--space-1); font-weight: 600; }
+.fb-path__a { margin: 0; overflow-wrap: anywhere; }
+.fb-path__n { margin: var(--space-1) 0 0; font-size: var(--fs-sm); color: var(--text-muted); max-width: var(--measure); }
+
+@media (max-width: 767px) {
+  .fb-card { padding: var(--space-4); border-radius: var(--radius-md); box-shadow: none; }
+  .fb-msg { max-width: 100%; }
+  .fb-composer {
+    position: sticky;
+    bottom: 0;
+    z-index: var(--z-sticky);
+    max-height: 60dvh;
+    overflow-y: auto;
+    margin-inline: calc(var(--space-4) * -1);
+    border-radius: 0;
+    border-inline: 0;
+    box-shadow: var(--shadow-2);
+  }
+  .fb-composer__act .ui-btn { flex: 1; }
+  .fb-composer__hint { display: none; }
+  .fb-bar__label { white-space: normal; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fb-meter__fill,
+  .fb-chev { transition: none; }
+}

@@ -1,0 +1,7 @@
+.crumbs { margin-bottom: var(--space-4); font-size: var(--fs-sm); color: var(--text-muted); }
+.crumbs__list { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-2); margin: 0; padding: 0; list-style: none; }
+.crumbs__item { min-width: 0; overflow-wrap: anywhere; }
+.crumbs__item a { color: var(--text-muted); text-underline-offset: 0.18em; }
+.crumbs__item a:hover { color: var(--accent); }
+.crumbs__item [aria-current='page'] { color: var(--text); font-weight: 500; }
+.crumbs__sep { display: inline-flex; color: var(--text-muted); }

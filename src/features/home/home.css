@@ -1,0 +1,71 @@
+/* Ana sayfa — yalnızca tokens.css değişkenleri */
+.home { display: flex; flex-direction: column; gap: var(--space-7); min-width: 0; }
+.home .ui-page-header { margin-bottom: 0; }
+
+/* İlk kez gelen: tek yol */
+.home-start { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-4); }
+.home-start__alt { margin: 0; }
+
+.home-textlink {
+  display: inline-flex; align-items: center; gap: var(--space-1);
+  min-height: 44px; color: var(--accent); font-weight: 500;
+}
+
+/* Devam / sıradaki adım bloğu: tek yüzey, iç içe kart yok */
+.home-block { display: flex; flex-direction: column; gap: var(--space-2); max-width: 44rem; }
+.home-block__heading { font-size: var(--fs-lg); font-family: var(--font-sans); font-weight: 600; color: var(--text-muted); }
+.home-block__title { margin: var(--space-1) 0 0; font-family: var(--font-display); font-size: var(--fs-xl); font-weight: 600; line-height: var(--lh-snug); color: var(--text); }
+.home-block__meta { margin: 0; color: var(--text-muted); }
+.home-block__actions {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: var(--space-3) var(--space-5); margin-top: var(--space-4);
+}
+.home-block__suggest { margin-left: auto; text-align: right; }
+
+/* Giriş satırları: ince ayraçlı liste */
+.home-entries { max-width: 44rem; }
+.home-entries__heading { font-size: var(--fs-xl); margin-bottom: var(--space-3); }
+.home-entries__list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--border); }
+.home-entry { border-bottom: 1px solid var(--border); }
+.home-entry__link {
+  display: grid; grid-template-columns: 7.5rem minmax(0, 1fr) auto; align-items: center; gap: var(--space-4);
+  min-height: 56px; padding: var(--space-3) var(--space-2); color: var(--text); text-decoration: none;
+  border-radius: var(--radius-sm);
+}
+.home-entry__link:hover { background: var(--accent-soft); color: var(--text); }
+.home-entry__name { font-family: var(--font-display); font-weight: 600; font-size: var(--fs-lg); color: var(--accent); }
+.home-entry__text { color: var(--text-muted); font-size: var(--fs-sm); min-width: 0; }
+.home-entry__progress { color: var(--text); }
+.home-entry__chevron { color: var(--text-muted); }
+
+/* Alt not + sıfırlama */
+.home-note { max-width: 44rem; color: var(--text-muted); font-size: var(--fs-sm); }
+.home-note__line { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); margin: 0; }
+.home-note__line > svg { flex: none; }
+.home-note__reset {
+  min-height: 44px; padding: 0 var(--space-2); border: 0; background: transparent;
+  color: var(--accent); font: inherit; font-size: var(--fs-sm); text-decoration: underline; text-underline-offset: 0.18em;
+}
+.home-note__reset:hover { color: var(--accent-hover); }
+.home-note__confirm {
+  display: flex; flex-direction: column; gap: var(--space-2); margin-top: var(--space-3);
+  padding: var(--space-4); border: 1px solid var(--danger); border-radius: var(--radius-md);
+  background: var(--danger-soft); color: var(--text);
+}
+.home-note__confirm p { margin: 0; }
+.home-note__confirm-title { font-weight: 700; color: var(--danger); }
+.home-note__confirm-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-2); }
+.home-note__danger.ui-btn { color: var(--danger); }
+.home-note__danger.ui-btn:hover:not(:disabled) { background: var(--surface); }
+
+@media (max-width: 767px) {
+  .home { gap: var(--space-6); }
+  .home-start .ui-btn { width: 100%; }
+  .home-block__actions { flex-direction: column; align-items: stretch; gap: var(--space-3); }
+  .home-block__actions .ui-btn { width: 100%; }
+  .home-block__suggest { margin-left: 0; text-align: left; }
+  .home-entry__link { grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-1) var(--space-3); }
+  .home-entry__name { grid-column: 1; }
+  .home-entry__text { grid-column: 1; grid-row: 2; }
+  .home-entry__chevron { grid-column: 2; grid-row: 1 / span 2; }
+}

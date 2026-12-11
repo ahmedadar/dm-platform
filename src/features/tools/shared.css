@@ -1,0 +1,131 @@
+/* F3 ortak yapılar: durum etiketi, bildirim, toast, aria-disabled butonlar */
+
+.ui-btn[aria-disabled='true'] { opacity: 0.55; cursor: not-allowed; }
+.ui-btn[aria-disabled='true']:hover { background: revert-layer; }
+
+.f3-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 2px var(--space-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  line-height: 1.4;
+  background: var(--surface-2);
+  color: var(--text);
+}
+.f3-pill__icon { display: inline-flex; flex: none; }
+.f3-pill--success { background: var(--success-soft); border-color: var(--success); color: var(--success); }
+.f3-pill--warning { background: var(--warning-soft); border-color: var(--warning); color: var(--warning); }
+.f3-pill--danger { background: var(--danger-soft); border-color: var(--danger); color: var(--danger); }
+.f3-pill--info { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+.f3-pill--neutral { background: var(--surface-2); border-color: var(--border-strong); color: var(--text-muted); }
+
+.f3-notice {
+  display: flex;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: var(--fs-sm);
+}
+.f3-notice__icon { flex: none; display: inline-flex; margin-top: 2px; }
+.f3-notice__body { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: var(--space-1); }
+.f3-notice__body p { margin: 0; }
+.f3-notice--info { background: var(--accent-soft); border-color: var(--accent); }
+.f3-notice--info .f3-notice__icon { color: var(--accent); }
+.f3-notice--success { background: var(--success-soft); border-color: var(--success); }
+.f3-notice--success .f3-notice__icon { color: var(--success); }
+.f3-notice--warning { background: var(--warning-soft); border-color: var(--warning); }
+.f3-notice--warning .f3-notice__icon { color: var(--warning); }
+.f3-notice--danger { background: var(--danger-soft); border-color: var(--danger); }
+.f3-notice--danger .f3-notice__icon { color: var(--danger); }
+
+.f3-toast-host {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: var(--space-4);
+  z-index: var(--z-modal);
+  display: flex;
+  justify-content: center;
+  padding: 0 var(--space-4);
+  pointer-events: none;
+}
+.f3-toast {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  max-width: 560px;
+  padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--text);
+  color: var(--surface);
+  box-shadow: var(--shadow-2);
+  font-size: var(--fs-sm);
+}
+.f3-toast__msg { flex: 1; min-width: 0; }
+.f3-toast__btn,
+.f3-toast__close {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 var(--space-3);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--surface);
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.f3-toast__btn { text-decoration: underline; text-underline-offset: 0.2em; }
+.f3-toast__btn:hover,
+.f3-toast__close:hover { background: color-mix(in srgb, var(--surface) 18%, transparent); }
+.f3-toast__btn:focus-visible,
+.f3-toast__close:focus-visible { outline: 2px solid var(--surface); outline-offset: -2px; }
+@media (max-width: 767px) {
+  .f3-toast-host { bottom: calc(var(--space-4) + 88px); }
+}
+
+.f3-stack { display: flex; flex-direction: column; gap: var(--space-4); }
+.f3-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); }
+.f3-muted { color: var(--text-muted); }
+.f3-link-btn {
+  appearance: none;
+  background: none;
+  border: 0;
+  padding: var(--space-2) 0;
+  min-height: 44px;
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+.f3-link-btn:hover { color: var(--accent-hover); }
+
+/* Mobilde alt sabit eylem çubuğu (K8) */
+.f3-actionbar { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; }
+@media (max-width: 767px) {
+  .f3-actionbar--sticky {
+    position: sticky;
+    bottom: 0;
+    z-index: var(--z-sticky);
+    margin-inline: calc(var(--space-4) * -1);
+    padding: var(--space-3) var(--space-4);
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .f3-toast { animation: none; }
+}

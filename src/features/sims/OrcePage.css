@@ -1,0 +1,133 @@
+/* ORCE Stüdyosu */
+
+.orce-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  max-width: 860px;
+  padding: var(--space-5);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-1);
+}
+.orce-intro { margin: 0; max-width: var(--measure); }
+.orce-top { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); }
+.orce-count { margin: 0; font-weight: 600; }
+
+.orce-segments { list-style: none; margin: 0; padding: 0; display: flex; gap: var(--space-1); }
+.orce-seg {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 28px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text-muted);
+}
+.orce-seg--dogru { background: var(--success-soft); border-color: var(--success); color: var(--success); }
+.orce-seg--yanlis { background: var(--danger-soft); border-color: var(--danger); color: var(--danger); }
+.orce-seg--current { border-color: var(--accent); border-width: 2px; color: var(--accent); }
+
+.orce-note {
+  display: flex;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  background: var(--surface-2);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  color: var(--text);
+}
+.orce-note:focus { outline: none; }
+.orce-note:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.orce-note > svg { flex: none; margin-top: 2px; color: var(--accent); }
+.orce-note blockquote {
+  margin: 0;
+  min-width: 0;
+  font-family: var(--font-display);
+  font-size: var(--fs-lg);
+  line-height: var(--lh-snug);
+  overflow-wrap: anywhere;
+}
+
+.orce-step { display: flex; flex-direction: column; gap: var(--space-3); }
+.orce-step__title { font-size: var(--fs-lg); font-family: var(--font-sans); font-weight: 600; letter-spacing: 0; }
+.orce-choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); }
+.orce-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); }
+.orce-choice {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  align-items: flex-start;
+  min-height: 56px;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  color: var(--text);
+  text-align: left;
+}
+.orce-choice:not([aria-disabled='true']):hover { border-color: var(--accent); background: var(--accent-soft); }
+.orce-choice[aria-disabled='true'] { cursor: default; }
+.orce-choice__head { display: flex; align-items: center; gap: var(--space-2); }
+.orce-choice__head svg { flex: none; }
+.orce-choice__hint { font-size: var(--fs-sm); color: var(--text-muted); }
+.orce-choice--picked { border-color: var(--accent); border-width: 2px; padding: calc(var(--space-3) - 1px) calc(var(--space-4) - 1px); }
+.orce-choice--right { background: var(--success-soft); border-color: var(--success); color: var(--text); }
+.orce-choice--right .orce-choice__head svg { color: var(--success); }
+.orce-choice--wrong { background: var(--danger-soft); border-color: var(--danger); }
+.orce-choice--wrong .orce-choice__head svg { color: var(--danger); }
+.orce-choice--comp .orce-choice__head { flex-wrap: nowrap; }
+.orce-choice--comp strong { min-width: 0; overflow-wrap: anywhere; }
+.orce-keys { margin: 0; font-size: var(--fs-sm); color: var(--text-muted); }
+
+.orce-feedback { display: flex; flex-direction: column; gap: var(--space-3); }
+.orce-feedback:focus { outline: none; }
+.orce-feedback:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.orce-feedback:empty { display: none; }
+.orce-fb {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  align-items: flex-start;
+}
+.orce-fb--ok { background: var(--success-soft); border-color: var(--success); }
+.orce-fb--bad { background: var(--danger-soft); border-color: var(--danger); }
+.orce-fb__title { display: flex; align-items: center; gap: var(--space-2); margin: 0; font-weight: 700; }
+.orce-fb--ok .orce-fb__title svg { color: var(--success); }
+.orce-fb--bad .orce-fb__title svg { color: var(--danger); }
+.orce-fb__why { margin: 0; max-width: var(--measure); }
+
+.orce-next { justify-content: flex-end; }
+
+/* Özet */
+.orce-sum__title { font-size: var(--fs-2xl); }
+.orce-sum__title:focus { outline: none; }
+.orce-sum__lines { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-2); font-weight: 600; }
+.orce-sum__lines li { display: flex; align-items: center; gap: var(--space-2); }
+.orce-h3 { font-size: var(--fs-lg); font-family: var(--font-sans); font-weight: 600; letter-spacing: 0; }
+.orce-conf,
+.orce-missed { display: flex; flex-direction: column; gap: var(--space-3); padding-top: var(--space-4); border-top: 1px solid var(--border); align-items: flex-start; }
+.orce-conf__none { display: flex; align-items: center; gap: var(--space-2); margin: 0; font-weight: 600; }
+.orce-conf__list,
+.orce-missed__list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-4); width: 100%; }
+.orce-conf__head { display: flex; align-items: flex-start; gap: var(--space-2); margin: 0; }
+.orce-conf__head svg { flex: none; margin-top: 3px; color: var(--warning); }
+.orce-conf__quote { margin: var(--space-1) 0 0; padding-left: var(--space-3); border-left: 2px solid var(--border-strong); font-family: var(--font-display); color: var(--text); overflow-wrap: anywhere; }
+.orce-conf__why { margin: var(--space-2) 0 0; font-size: var(--fs-sm); color: var(--text-muted); max-width: var(--measure); }
+.orce-missed__meta { margin: var(--space-2) 0 0; }
+
+@media (max-width: 767px) {
+  .orce-card { padding: var(--space-4); border-radius: var(--radius-md); box-shadow: none; }
+  .orce-choices,
+  .orce-options { grid-template-columns: minmax(0, 1fr); }
+  .orce-choice { min-height: 56px; }
+  .orce-next { justify-content: stretch; }
+  .orce-next .ui-btn { flex: 1; }
+}

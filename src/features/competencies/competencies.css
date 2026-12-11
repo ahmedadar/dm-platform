@@ -1,0 +1,41 @@
+.comp-filter { max-width: 28rem; margin-bottom: var(--space-4); }
+
+.comp-matrix-link { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--space-2); font-weight: 600; }
+
+.comp-meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); margin-bottom: var(--space-5); }
+.comp-meta__tax { color: var(--text-muted); font-size: var(--fs-sm); overflow-wrap: anywhere; }
+
+.comp-section { margin-top: var(--space-7); }
+.comp-section:first-of-type { margin-top: 0; }
+.comp-section__title { font-size: var(--fs-xl); margin-bottom: var(--space-3); }
+.comp-def { max-width: var(--measure); font-size: var(--fs-lg); }
+
+/* ---- BARS merdiveni: 5 üstte, 1 altta; tek liste, ayraçlı basamaklar ---- */
+.bars-ladder { margin: 0; padding: 0; list-style: none; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface); overflow: hidden; }
+.bars-ladder__step { display: grid; grid-template-columns: 3rem minmax(0, 1fr); gap: var(--space-4); padding: var(--space-4); border-bottom: 1px solid var(--border); }
+.bars-ladder__step:last-child { border-bottom: 0; }
+.bars-ladder__step--std { background: var(--accent-soft); }
+.bars-ladder__num { font-family: var(--font-mono); font-size: var(--fs-2xl); font-weight: 500; line-height: 1.1; color: var(--text-muted); text-align: center; }
+.bars-ladder__step--std .bars-ladder__num { color: var(--accent); }
+.bars-ladder__body { min-width: 0; }
+.bars-ladder__label { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin: 0 0 var(--space-1); font-weight: 600; color: var(--text); }
+.bars-ladder__text { margin: 0; color: var(--text); overflow-wrap: anywhere; }
+.bars-ladder .ui-badge { gap: 0; }
+
+/* ---- Pozitif / negatif ---- */
+.comp-ind-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6); }
+.comp-ind__title { display: flex; align-items: center; gap: var(--space-2); font-size: var(--fs-lg); margin-bottom: var(--space-3); padding-bottom: var(--space-2); border-bottom: 1px solid var(--border-strong); }
+.comp-ind__list { margin: 0; padding-inline-start: var(--space-5); display: flex; flex-direction: column; gap: var(--space-2); }
+.comp-ind__list li { overflow-wrap: anywhere; }
+
+/* ---- Egzersizler ---- */
+.comp-ex { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6); }
+.comp-ex__heading { font-family: var(--font-sans); font-size: var(--fs-md); font-weight: 600; letter-spacing: 0; margin-bottom: var(--space-2); }
+.comp-ex__list { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--border); }
+.comp-ex__list li { display: flex; flex-direction: column; gap: 2px; padding: var(--space-2) 0; border-bottom: 1px solid var(--border); min-height: 44px; justify-content: center; }
+.comp-ex__note { color: var(--text-muted); font-size: var(--fs-sm); overflow-wrap: anywhere; }
+
+@media (max-width: 767px) {
+  .comp-ind-grid, .comp-ex { grid-template-columns: minmax(0, 1fr); }
+  .bars-ladder__step { grid-template-columns: 2rem minmax(0, 1fr); gap: var(--space-3); padding: var(--space-3); }
+}
