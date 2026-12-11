@@ -1,0 +1,20 @@
+.ui-callout {
+  --callout-fg: var(--accent);
+  --callout-bg: var(--accent-soft);
+  display: flex;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  margin: var(--space-4) 0;
+  background: var(--callout-bg);
+  border-left: 4px solid var(--callout-fg);
+  border-radius: var(--radius-md);
+  color: var(--text);
+}
+.ui-callout--tip { --callout-fg: var(--success); --callout-bg: var(--success-soft); }
+.ui-callout--warning { --callout-fg: var(--warning); --callout-bg: var(--warning-soft); }
+.ui-callout--legal { --callout-fg: var(--danger); --callout-bg: var(--danger-soft); }
+.ui-callout__icon { flex: none; margin-top: 2px; color: var(--callout-fg); }
+.ui-callout__body { min-width: 0; flex: 1; }
+.ui-callout__title { margin: 0 0 var(--space-1); font-weight: 700; color: var(--callout-fg); }
+.ui-callout__content > :first-child { margin-top: 0; }
+.ui-callout__content > :last-child { margin-bottom: 0; }

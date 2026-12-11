@@ -1,0 +1,55 @@
+import { BookOpen, GraduationCap, Home, PenLine, Wrench, type LucideIcon } from 'lucide-react';
+
+export interface NavLeaf {
+  label: string;
+  to: string;
+  end?: boolean;
+}
+
+export interface NavGroup {
+  label: string;
+  icon: LucideIcon;
+  /** Tek bağlantılı üst öğe */
+  to?: string;
+  end?: boolean;
+  /** Alt bağlantılar (üst öğe başlık olur) */
+  children?: NavLeaf[];
+}
+
+export const NAV: NavGroup[] = [
+  { label: 'Ana Sayfa', icon: Home, to: '/', end: true },
+  { label: 'Öğren', icon: GraduationCap, to: '/ogren' },
+  {
+    label: 'Kütüphane',
+    icon: BookOpen,
+    children: [
+      { label: 'Bölümler', to: '/kutuphane' },
+      { label: 'Yetkinlikler', to: '/yetkinlikler' },
+      { label: 'Egzersizler', to: '/egzersizler' },
+      { label: 'Şablonlar', to: '/sablonlar' },
+      { label: 'Sözlük', to: '/sozluk' },
+    ],
+  },
+  {
+    label: 'Pratik',
+    icon: PenLine,
+    children: [
+      { label: 'Vakalar', to: '/vakalar' },
+      { label: 'ORCE Stüdyosu', to: '/pratik/orce' },
+      { label: 'BARS Arenası', to: '/pratik/bars' },
+      { label: 'Geri Bildirim', to: '/pratik/geri-bildirim' },
+    ],
+  },
+  {
+    label: 'Araçlar',
+    icon: Wrench,
+    children: [
+      { label: 'Matris Oluşturucu', to: '/araclar/matris' },
+      { label: 'DM Gerekli mi?', to: '/araclar/dm-gerekli-mi' },
+    ],
+  },
+];
+
+export function isLeafActive(pathname: string, leaf: NavLeaf): boolean {
+  return leaf.end ? pathname === leaf.to : pathname === leaf.to || pathname.startsWith(leaf.to + '/');
+}

@@ -1,0 +1,37 @@
+.ui-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  font: inherit;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out);
+}
+.ui-btn--md { min-height: 44px; padding: var(--space-2) var(--space-4); font-size: var(--fs-md); }
+.ui-btn--sm { min-height: 36px; padding: var(--space-1) var(--space-3); font-size: var(--fs-sm); }
+
+.ui-btn--primary { background: var(--accent); color: var(--accent-contrast); border-color: var(--accent); }
+.ui-btn--primary:hover:not(:disabled) { background: color-mix(in srgb, var(--accent) 88%, var(--text)); }
+
+.ui-btn--secondary { background: var(--surface); color: var(--text); border-color: var(--border); }
+.ui-btn--secondary:hover:not(:disabled) { background: var(--surface-2); }
+
+.ui-btn--ghost { background: transparent; color: var(--accent); }
+.ui-btn--ghost:hover:not(:disabled) { background: var(--accent-soft); }
+
+.ui-btn:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.ui-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+.ui-btn__spinner { animation: ui-spin 0.9s linear infinite; }
+@keyframes ui-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .ui-btn__spinner { animation-duration: 3s; }
+  .ui-btn { transition: none; }
+}

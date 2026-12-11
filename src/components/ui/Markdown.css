@@ -1,0 +1,57 @@
+.md { max-width: var(--measure); color: var(--text); line-height: var(--lh-body); overflow-wrap: anywhere; }
+.md--wide { max-width: none; }
+.md > :first-child { margin-top: 0; }
+.md h1, .md h2, .md h3, .md h4, .md h5, .md h6 {
+  font-family: var(--font-display);
+  line-height: var(--lh-tight);
+  margin: var(--space-6) 0 var(--space-3);
+  scroll-margin-top: calc(var(--topbar-h) + var(--space-4));
+}
+.md h1 { font-size: var(--fs-3xl); }
+.md h2 { font-size: var(--fs-2xl); }
+.md h3 { font-size: var(--fs-xl); }
+.md h4, .md h5, .md h6 { font-size: var(--fs-lg); }
+.md h1:focus, .md h2:focus, .md h3:focus, .md h4:focus { outline: none; }
+.md p, .md ul, .md ol, .md pre, .md blockquote { margin: 0 0 var(--space-4); }
+.md ul, .md ol { padding-left: var(--space-5); }
+.md li { margin-bottom: var(--space-1); }
+.md li > ul, .md li > ol { margin: var(--space-1) 0 0; }
+.md a { color: var(--accent); text-underline-offset: 3px; }
+.md a:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: var(--radius-sm); }
+.md hr { border: 0; border-top: 1px solid var(--border); margin: var(--space-6) 0; }
+.md code {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+  background: var(--surface-2);
+  padding: 1px var(--space-1);
+  border-radius: var(--radius-sm);
+}
+.md pre {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: var(--space-4);
+  overflow-x: auto;
+}
+.md pre code { background: transparent; padding: 0; font-size: var(--fs-sm); }
+.md blockquote {
+  padding: var(--space-3) var(--space-4);
+  border-left: 4px solid var(--border);
+  background: var(--surface-2);
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  color: var(--text-muted);
+}
+.md blockquote > :last-child { margin-bottom: 0; }
+.md .md-table-wrap {
+  overflow-x: auto;
+  margin: 0 0 var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  max-width: 100%;
+}
+.md .md-table-wrap:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.md table { border-collapse: collapse; width: 100%; min-width: 32rem; font-size: var(--fs-sm); }
+.md th, .md td { padding: var(--space-2) var(--space-3); border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+.md th { background: var(--surface-2); font-weight: 700; }
+.md tr:last-child td { border-bottom: 0; }
+.md img { max-width: 100%; height: auto; }

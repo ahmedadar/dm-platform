@@ -1,0 +1,85 @@
+// Global arama dizini. Veri dosyaları paralel yazıldığı için import.meta.glob ile güvenli toplanır;
+// dosya yoksa ilgili tür sessizce boş kalır.
+export type SearchKind = 'makale' | 'yetkinlik' | 'egzersiz' | 'terim';
+
+export interface SearchEntry {
+  kind: SearchKind;
+  title: string;
+  subtitle?: string;
+  to: string;
+  /** Normalize edilmiş arama metni */
+  haystack: string;
+  titleNorm: string;
+}
+
+export const KIND_LABELS: Record<SearchKind, string> = {
+  makale: 'Makale',
+  yetkinlik: 'Yetkinlik',
+  egzersiz: 'Egzersiz',
+  terim: 'Sözlük',
+};
+
+const modules = import.meta.glob(
+  ['../data/articles.ts', '../data/competencies.ts', '../data/exercises.ts', '../data/glossary.ts'],
+  { eager: true },
+) as Record<string, Record<string, unknown>>;
+
+const TR_MAP: Record<string, string> = { ç: 'c', ğ: 'g', ı: 'i', ö: 'o', ş: 's', ü: 'u', â: 'a', î: 'i', û: 'u' };
+
+export function normalize(s: string): string {
+  return s
+    .toLocaleLowerCase('tr')
+    .replace(/[çğıöşüâîû]/g, (c) => TR_MAP[c] ?? c)
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function listFrom(fileSuffix: string, exportName: string): Record<string, unknown>[] {
+  const key = Object.keys(modules).find((k) => k.endsWith('/' + fileSuffix));
+  const value = key ? modules[key][exportName] : undefined;
+  return Array.isArray(value) ? (value as Record<string, unknown>[]) : [];
+}
+
+const str = (v: unknown): string => (typeof v === 'string' ? v : '');
+
+function entry(kind: SearchKind, title: string, subtitle: string, to: string, extra: string): SearchEntry {
+  return { kind, title, subtitle, to, titleNorm: normalize(title), haystack: normalize(`${title} ${extra}`) };
+}
+
+let cache: SearchEntry[] | null = null;
+
+export function getSearchIndex(): SearchEntry[] {
+  if (cache) return cache;
+  const out: SearchEntry[] = [];
+  for (const a of listFrom('articles.ts', 'articles')) {
+    if (str(a.slug) && str(a.title)) out.push(entry('makale', str(a.title), str(a.summary), `/kutuphane/${str(a.slug)}`, str(a.summary)));
+  }
+  for (const c of listFrom('competencies.ts', 'competencies')) {
+    if (str(c.id) && str(c.name)) out.push(entry('yetkinlik', str(c.name), str(c.nameEn), `/yetkinlikler/${str(c.id)}`, `${str(c.nameEn)} ${str(c.definition)}`));
+  }
+  for (const e of listFrom('exercises.ts', 'exercises')) {
+    if (str(e.id) && str(e.name)) out.push(entry('egzersiz', str(e.name), str(e.nameEn), `/egzersizler/${str(e.id)}`, `${str(e.nameEn)} ${str(e.purpose)}`));
+  }
+  for (const g of listFrom('glossary.ts', 'glossary')) {
+    if (str(g.tr)) out.push(entry('terim', str(g.tr), str(g.en), `/sozluk?q=${encodeURIComponent(str(g.tr))}`, `${str(g.en)} ${str(g.definition)}`));
+  }
+  cache = out;
+  return out;
+}
+
+export function searchEntries(query: string, limit = 24): SearchEntry[] {
+  const q = normalize(query);
+  if (!q) return [];
+  const tokens = q.split(' ');
+  const scored: { e: SearchEntry; score: number }[] = [];
+  for (const e of getSearchIndex()) {
+    if (!tokens.every((t) => e.haystack.includes(t))) continue;
+    let score = 1;
+    if (e.titleNorm === q) score = 100;
+    else if (e.titleNorm.startsWith(q)) score = 50;
+    else if (e.titleNorm.includes(q)) score = 20;
+    else if (tokens.every((t) => e.titleNorm.includes(t))) score = 10;
+    scored.push({ e, score });
+  }
+  return scored.sort((a, b) => b.score - a.score).slice(0, limit).map((s) => s.e);
+}

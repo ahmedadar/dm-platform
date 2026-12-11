@@ -1,0 +1,14 @@
+.ui-kbd {
+  display: inline-block;
+  min-width: 1.6em;
+  padding: 1px var(--space-2);
+  border: 1px solid var(--border);
+  border-bottom-width: 2px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  line-height: 1.5;
+  text-align: center;
+}
