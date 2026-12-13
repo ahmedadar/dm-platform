@@ -1,4 +1,4 @@
-// Kütüphane makaleleri — bilgi tabanı bölümlerinin meta verisi (tam metin ../dm-platform-bilgi-tabani/*.md içinde).
+// Kütüphane makaleleri — bilgi tabanı bölümlerinin meta verisi (tam metin content/bilgi-tabani/*.md içinde).
 import type { Article } from './types';
 
 export const articles: Article[] = [

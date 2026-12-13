@@ -30,8 +30,8 @@ import {
   templates,
 } from '../index';
 
-// vitest proje kökünden (cwd) çalışır; bilgi tabanı kardeş klasördür (../dm-platform-bilgi-tabani).
-const kbDir = resolve(process.cwd(), '..', 'dm-platform-bilgi-tabani') + '/';
+// vitest proje kökünden (cwd) çalışır; bilgi tabanı content/bilgi-tabani altındadır.
+const kbDir = resolve(process.cwd(), 'content', 'bilgi-tabani') + '/';
 const exerciseIds = ['etray', 'grup', 'rol', 'vaka', 'sunum', 'bilgi', 'mulakat'];
 
 describe('yetkinlikler', () => {

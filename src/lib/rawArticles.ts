@@ -1,5 +1,5 @@
 // Bilgi tabanı .md dosyalarını tek merkezden yükler (yalnızca burada glob kullanılır).
-const modules = import.meta.glob('../../../dm-platform-bilgi-tabani/*.md', {
+const modules = import.meta.glob('../../content/bilgi-tabani/*.md', {
   query: '?raw',
   import: 'default',
   eager: true,
