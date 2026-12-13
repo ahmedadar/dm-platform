@@ -1,6 +1,6 @@
 // Global arama dizini. Veri dosyaları paralel yazıldığı için import.meta.glob ile güvenli toplanır;
 // dosya yoksa ilgili tür sessizce boş kalır.
-export type SearchKind = 'makale' | 'yetkinlik' | 'egzersiz' | 'terim' | 'roleplay' | 'vaka';
+export type SearchKind = 'makale' | 'yetkinlik' | 'egzersiz' | 'terim' | 'roleplay' | 'vaka' | 'aday';
 
 export interface SearchEntry {
   kind: SearchKind;
@@ -19,6 +19,7 @@ export const KIND_LABELS: Record<SearchKind, string> = {
   terim: 'Sözlük',
   roleplay: 'Role-Play',
   vaka: 'Vaka',
+  aday: 'Aday Hazırlık',
 };
 
 const modules = import.meta.glob(
@@ -29,6 +30,9 @@ const modules = import.meta.glob(
     '../data/glossary.ts',
     '../data/roleplays.ts',
     '../data/roleCases.ts',
+    '../data/candidateModel.ts',
+    '../data/candidateRoleplays.ts',
+    '../data/candidateStar.ts',
   ],
   { eager: true },
 ) as Record<string, Record<string, unknown>>;
@@ -80,6 +84,39 @@ export function getSearchIndex(): SearchEntry[] {
   for (const rc of listFrom('roleCases.ts', 'roleCases')) {
     if (str(rc.id) && str(rc.title)) {
       out.push(entry('vaka', str(rc.title), str(rc.roleLabel), `/vakalar/rol/${str(rc.id)}`, `${str(rc.roleLabel)} ${str(rc.summary)}`));
+    }
+  }
+  for (const cc of listFrom('candidateModel.ts', 'corpCompetencies')) {
+    if (str(cc.id) && str(cc.name)) {
+      const kcs = Array.isArray(cc.keyConcepts) ? cc.keyConcepts.join(' ') : '';
+      out.push(entry('aday', str(cc.name), 'Kurum Yetkinlik Modeli', '/aday/yetkinlik-modeli', `${kcs} kurum yetkinlik`));
+    }
+  }
+  for (const crp of listFrom('candidateRoleplays.ts', 'candidateRoleplays')) {
+    if (str(crp.id) && str(crp.title)) {
+      const sub = `${str(crp.sector)} · ${str(crp.conflictType)}`;
+      out.push(
+        entry(
+          'aday',
+          str(crp.title),
+          sub,
+          `/aday/ekip-etkilesimi/${str(crp.id)}`,
+          `${str(crp.titleEn)} ${sub} ${str(crp.context)} gizli bilgi role play`,
+        ),
+      );
+    }
+  }
+  for (const sq of listFrom('candidateStar.ts', 'starQuestions')) {
+    if (str(sq.id) && str(sq.question)) {
+      out.push(
+        entry(
+          'aday',
+          str(sq.question),
+          `STAR · ${str(sq.competencyName)}`,
+          `/aday/mulakat?q=${encodeURIComponent(str(sq.id))}`,
+          `${str(sq.questionEn)} ${str(sq.competencyName)} ${str(sq.dimensionLabel)} star mulakat`,
+        ),
+      );
     }
   }
   cache = out;

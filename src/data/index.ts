@@ -39,6 +39,32 @@ export {
   orceItems,
 } from './sims';
 export { templates } from './templates';
+export {
+  aviationCompetencies,
+  corpCompetencies,
+  corpDimensions,
+  corpModelTerms,
+  corporateValues,
+  crossThemeMappings,
+  dmApplicationGuides,
+  jobPostingConcepts,
+  leadershipApproaches,
+  MODEL_SOURCE_NOTES,
+} from './candidateModel';
+export {
+  baseCandidateRoleplays,
+  buildCandidateDebriefPrompt,
+  candidateRoleplays,
+  derivedCandidateRoleplays,
+  getCandidateRoleplay,
+} from './candidateRoleplays';
+export {
+  INBASKET_ACTION_LABELS,
+  INBASKET_PRIORITY_LABELS,
+  stationInbasketScenario,
+} from './candidateInbasket';
+export { buildStarAiPrompt, STAR_CHECKLIST_ITEMS, starQuestions } from './candidateStar';
+export { DM_DAY_TOTAL_MINUTES, dmDayStages } from './candidateSchedule';
 
 export const getCompetency = (id: string): Competency | undefined => competencies.find((c) => c.id === id);
 export const getExercise = (id: ExerciseId | string): Exercise | undefined => exercises.find((e) => e.id === id);

@@ -1,4 +1,4 @@
-import { BookOpen, GraduationCap, Home, PenLine, Wrench, type LucideIcon } from 'lucide-react';
+import { BookOpen, Compass, GraduationCap, Home, PenLine, Wrench, type LucideIcon } from 'lucide-react';
 
 export interface NavLeaf {
   label: string;
@@ -39,6 +39,18 @@ export const NAV: NavGroup[] = [
       { label: 'ORCE Stüdyosu', to: '/pratik/orce' },
       { label: 'BARS Arenası', to: '/pratik/bars' },
       { label: 'Geri Bildirim', to: '/pratik/geri-bildirim' },
+    ],
+  },
+  {
+    label: 'Aday Hazırlık',
+    icon: Compass,
+    children: [
+      { label: 'Hazırlık Merkezi', to: '/aday', end: true },
+      { label: 'Kurum Yetkinlik Modeli', to: '/aday/yetkinlik-modeli' },
+      { label: 'Ekip Üyesi Etkileşimi', to: '/aday/ekip-etkilesimi' },
+      { label: 'Planlama (In-Basket)', to: '/aday/planlama' },
+      { label: 'STAR Mülakat Atölyesi', to: '/aday/mulakat' },
+      { label: 'DM Günü Provası', to: '/aday/gun-provasi' },
     ],
   },
   {

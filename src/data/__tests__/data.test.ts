@@ -4,15 +4,29 @@ import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import {
   articles,
+  aviationCompetencies,
   barsCases,
+  baseCandidateRoleplays,
+  buildCandidateDebriefPrompt,
+  buildStarAiPrompt,
+  candidateRoleplays,
   cases,
   competencies,
+  corpCompetencies,
+  corpDimensions,
+  corporateValues,
+  crossThemeMappings,
   decisionOutcomes,
   decisionQuestions,
+  derivedCandidateRoleplays,
+  DM_DAY_TOTAL_MINUTES,
+  dmApplicationGuides,
+  dmDayStages,
   exercises,
   feedbackStartId,
   feedbackTree,
   getArticle,
+  getCandidateRoleplay,
   getCase,
   getCompetency,
   getExercise,
@@ -27,6 +41,9 @@ import {
   roleCases,
   rolePlayScenarios,
   rolePlayVersions,
+  STAR_CHECKLIST_ITEMS,
+  starQuestions,
+  stationInbasketScenario,
   templates,
 } from '../index';
 
@@ -264,5 +281,72 @@ describe('rol vakaları', () => {
       expect(rc.modelAnswer.rubric).toHaveLength(5);
       expect(rc.modelAnswer.weakTraps.length).toBeGreaterThanOrEqual(3);
     }
+  });
+});
+
+describe('aday hazırlık veri katmanı', () => {
+  it('kurum yetkinlik modeli 4 boyut, 15 yetkinlik, 10 havacılık yetkinliği, 6 değer ve geçerli eşleştirmeler içerir', () => {
+    expect(corpDimensions).toHaveLength(4);
+    expect(corpDimensions.find((d) => d.id === 'hizmette')?.focusNote).toBeTruthy();
+    expect(corpCompetencies).toHaveLength(15);
+    expect(aviationCompetencies).toHaveLength(10);
+    expect(corporateValues).toHaveLength(6);
+    expect(dmApplicationGuides).toHaveLength(3);
+    expect(crossThemeMappings).toHaveLength(7);
+    for (const c of corpCompetencies) {
+      expect(c.keyConcepts.length, c.id).toBeGreaterThanOrEqual(3);
+      for (const gid of c.linkedGeneralCompetencyIds) expect(getCompetency(gid), `${c.id}->${gid}`).toBeDefined();
+    }
+    for (const a of aviationCompetencies) {
+      for (const gid of a.linkedGeneralCompetencyIds) expect(getCompetency(gid), `${a.id}->${gid}`).toBeDefined();
+    }
+  });
+
+  it('gizli bilgili ekip etkileşimi: 4 kaynak + 9 türetilmiş = 13 senaryo, iki dilli promptlar ve debrief üretici', () => {
+    expect(baseCandidateRoleplays).toHaveLength(4);
+    expect(derivedCandidateRoleplays).toHaveLength(9);
+    expect(candidateRoleplays).toHaveLength(13);
+    expect(new Set(candidateRoleplays.map((s) => s.id)).size).toBe(13);
+    expect(getCandidateRoleplay('aday-rp-uretim-ustabasi')).toBeDefined();
+    for (const s of candidateRoleplays) {
+      expect(s.aiPromptTr.length, s.id).toBeGreaterThan(200);
+      expect(s.aiPromptEn.length, s.id).toBeGreaterThan(200);
+      expect(s.reactionRules, s.id).toHaveLength(4);
+      expect(s.authorityLimits.length, s.id).toBeGreaterThanOrEqual(2);
+      if (s.origin === 'kaynak') {
+        expect(s.hiddenFacts, s.id).toHaveLength(3);
+      } else {
+        expect(s.originNote, s.id).toBeTruthy();
+        expect(s.hiddenFacts, s.id).toHaveLength(4);
+      }
+      for (const cid of s.linkedCompetencyIds) expect(getCompetency(cid), `${s.id}->${cid}`).toBeDefined();
+      const trDebrief = buildCandidateDebriefPrompt(s, 'tr');
+      const enDebrief = buildCandidateDebriefPrompt(s, 'en');
+      expect(trDebrief).toContain(s.hiddenFacts[0].id);
+      expect(enDebrief).toContain(s.hiddenFacts[0].id);
+    }
+  });
+
+  it('in-basket (12 madde), STAR (12 soru, 7 ölçüt) ve 150 dk DM günü akışı (11 adım) tutarlıdır', () => {
+    expect(stationInbasketScenario.items).toHaveLength(12);
+    expect(stationInbasketScenario.items.some((i) => i.urgentBadge && i.modelTier === 'ertelenen')).toBe(true);
+    expect(stationInbasketScenario.items.some((i) => i.modelTier === 'emniyet')).toBe(true);
+    expect(stationInbasketScenario.items.some((i) => !i.inAuthority)).toBe(true);
+
+    expect(STAR_CHECKLIST_ITEMS).toHaveLength(7);
+    expect(starQuestions).toHaveLength(12);
+    expect(new Set(starQuestions.map((q) => q.id)).size).toBe(12);
+    for (const q of starQuestions) {
+      expect(getCompetency(q.linkedGeneralCompetencyId), q.id).toBeDefined();
+      expect(buildStarAiPrompt(q, 'tr').length).toBeGreaterThan(100);
+      expect(buildStarAiPrompt(q, 'en').length).toBeGreaterThan(100);
+    }
+
+    expect(dmDayStages).toHaveLength(11);
+    const total = dmDayStages.reduce((acc, st) => acc + st.durationMinutes, 0);
+    expect(total).toBe(DM_DAY_TOTAL_MINUTES);
+    expect(total).toBe(150);
+    expect(dmDayStages[0].cumulativeStart).toBe(0);
+    expect(dmDayStages[dmDayStages.length - 1].cumulativeEnd).toBe(150);
   });
 });

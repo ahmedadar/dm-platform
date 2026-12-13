@@ -97,6 +97,47 @@ export interface RoleCaseRecord {
   updatedAt?: string;
 }
 
+export interface CandidateRpRecord {
+  notes?: string;
+  unlocked?: boolean;
+  hiddenStatuses?: Record<string, 'tam' | 'kismen' | 'acilmadi'>;
+  checkedOutcomes?: number[];
+  avoidedTraps?: number[];
+  reflection?: string;
+  updatedAt?: string;
+}
+
+export interface CandidateInbasketDecision {
+  action?: 'dogrudan' | 'delege' | 'ilet-ust-birim' | 'ertele';
+  tier?: 'emniyet' | 'sabit-saat' | 'yetki-ici' | 'ertelenen' | 'b-plani';
+  delegateNote?: string;
+  rationale?: string;
+}
+
+export interface CandidateInbasketRecord {
+  decisions?: Record<string, CandidateInbasketDecision>;
+  revealed?: boolean;
+  checkedRubric?: number[];
+  updatedAt?: string;
+}
+
+export interface CandidateStarRecord {
+  situation?: string;
+  task?: string;
+  action?: string;
+  result?: string;
+  competency?: string;
+  checkedCriteria?: number[];
+  updatedAt?: string;
+}
+
+export interface CandidateDayRecord {
+  currentStep?: number;
+  completedSteps?: number[];
+  stageNotes?: Record<number, string>;
+  updatedAt?: string;
+}
+
 /** Kayıt değişimini (bu sekme veya başka sekme) izleyip yeniden okumayı tetikleyen sayaç. */
 export function useStorageTick(): number {
   const [tick, setTick] = useState(0);

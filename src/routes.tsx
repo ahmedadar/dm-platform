@@ -26,6 +26,13 @@ const RolePlayDetailPage = lazy(() => import('./features/roleplays/RolePlayDetai
 const OrcePage = lazy(() => import('./features/sims/OrcePage'));
 const BarsPage = lazy(() => import('./features/sims/BarsPage'));
 const FeedbackPage = lazy(() => import('./features/sims/FeedbackPage'));
+const CandidateHubPage = lazy(() => import('./features/candidate/CandidateHubPage'));
+const CandidateModelPage = lazy(() => import('./features/candidate/CandidateModelPage'));
+const CandidateRolePlaysPage = lazy(() => import('./features/candidate/CandidateRolePlaysPage'));
+const CandidateRolePlayDetailPage = lazy(() => import('./features/candidate/CandidateRolePlayDetailPage'));
+const CandidateInbasketPage = lazy(() => import('./features/candidate/CandidateInbasketPage'));
+const CandidateStarPage = lazy(() => import('./features/candidate/CandidateStarPage'));
+const CandidateDayRehearsalPage = lazy(() => import('./features/candidate/CandidateDayRehearsalPage'));
 
 export function AppRoutes() {
   return (
@@ -59,6 +66,15 @@ export function AppRoutes() {
         <Route path="pratik/orce" element={<OrcePage />} />
         <Route path="pratik/bars" element={<BarsPage />} />
         <Route path="pratik/geri-bildirim" element={<FeedbackPage />} />
+
+        {/* Aday Hazırlık */}
+        <Route path="aday" element={<CandidateHubPage />} />
+        <Route path="aday/yetkinlik-modeli" element={<CandidateModelPage />} />
+        <Route path="aday/ekip-etkilesimi" element={<CandidateRolePlaysPage />} />
+        <Route path="aday/ekip-etkilesimi/:id" element={<CandidateRolePlayDetailPage />} />
+        <Route path="aday/planlama" element={<CandidateInbasketPage />} />
+        <Route path="aday/mulakat" element={<CandidateStarPage />} />
+        <Route path="aday/gun-provasi" element={<CandidateDayRehearsalPage />} />
 
         <Route path="*" element={<NotFoundPage />} />
       </Route>

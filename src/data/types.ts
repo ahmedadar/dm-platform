@@ -239,3 +239,189 @@ export interface RoleCaseStudy {
   };
 }
 
+// ---- Aday Hazırlık modülleri (Kurum Yetkinlik Modeli, Gizli Bilgili RP, In-Basket, STAR, 150 dk DM Günü) ----
+
+export type CorpDimensionId = 'hizmette' | 'isime' | 'iliskilerime' | 'kendime';
+
+export interface CorpDimension {
+  id: CorpDimensionId;
+  name: string;
+  summary: string;
+  focusNote?: string;
+}
+
+export interface CorpCompetency {
+  id: string;
+  dimensionId: CorpDimensionId;
+  kind: 'temel' | 'odak';
+  name: string;
+  keyConcepts: string[];
+  linkedGeneralCompetencyIds: string[];
+  sourceNote?: string;
+}
+
+export interface AviationCompetency {
+  no: number;
+  id: string;
+  name: string;
+  linkedGeneralCompetencyIds: string[];
+}
+
+export interface CorporateValue {
+  no: number;
+  name: string;
+}
+
+export interface DmApplicationGuide {
+  id: 'mulakat' | 'etkilesim' | 'planlama';
+  name: string;
+  commonName: string;
+  prepLabel: string;
+  runLabel: string;
+  observedBehaviors: string[];
+  commonTraps: string[];
+  estimatedCompetencies: string;
+  isEstimated: boolean;
+  practiceRoute: string;
+}
+
+export interface CrossThemeMapping {
+  id: string;
+  theme: string;
+  jobPostingFocus: string;
+  modelMapping: string;
+  dmMapping: string;
+  linkedGeneralCompetencyIds: string[];
+  practiceRoute: string;
+  isEstimated?: boolean;
+}
+
+export type CandidateRpOrigin = 'kaynak' | 'turetilmis';
+export type HiddenFactStatus = 'tam' | 'kismen' | 'acilmadi';
+export type ReactionApproach = 'empatik' | 'direktif' | 'belirsiz' | 'fazla-soz';
+
+export interface CandidateRpHiddenFact {
+  id: string;
+  label: string;
+  detail: string;
+  unlockQuestionTip: string;
+}
+
+export interface CandidateRpReactionRule {
+  approach: ReactionApproach;
+  label: string;
+  employeeReaction: string;
+}
+
+export interface CandidateRpScenario {
+  id: string;
+  origin: CandidateRpOrigin;
+  originNote?: string;
+  sector: string;
+  conflictType: string;
+  title: string;
+  titleEn: string;
+  prepMinutes: number;
+  runMinutes: number;
+  candidateRole: string;
+  authorityLimits: string[];
+  employeeProfile: {
+    name: string;
+    age: number;
+    tenure: string;
+    role: string;
+    attitude: string;
+  };
+  context: string;
+  openingLine: string;
+  hiddenFacts: CandidateRpHiddenFact[];
+  reactionRules: CandidateRpReactionRule[];
+  goodOutcomes: string[];
+  traps: string[];
+  linkedCompetencyIds: string[];
+  aiPromptTr: string;
+  aiPromptEn: string;
+}
+
+export type InbasketPriorityTier = 'emniyet' | 'sabit-saat' | 'yetki-ici' | 'ertelenen' | 'b-plani';
+export type InbasketActionType = 'dogrudan' | 'delege' | 'ilet-ust-birim' | 'ertele';
+
+export interface InbasketItem {
+  id: string;
+  code: string;
+  receivedAt: string;
+  sender: string;
+  subject: string;
+  urgentBadge: boolean;
+  body: string;
+  realDeadline: string;
+  inAuthority: boolean;
+  modelAction: InbasketActionType;
+  modelTier: InbasketPriorityTier;
+  modelDelegateOrTarget: string;
+  modelRationale: string;
+  trapWarning?: string;
+}
+
+export interface InbasketScenario {
+  id: string;
+  title: string;
+  prepMinutes: number;
+  presentMinutes: number;
+  currentTime: string;
+  roleBrief: string;
+  authorityBoundaries: string[];
+  staffRoster: { role: string; count: number; shift: string; note: string }[];
+  fixedSchedule: { time: string; event: string; mandatory: boolean }[];
+  items: InbasketItem[];
+  modelTimeline: { timeBlock: string; action: string; itemIds: string[] }[];
+  resourceMathSummary: string;
+  keyTraps: string[];
+  selfRubric: string[];
+}
+
+export interface StarQuestion {
+  id: string;
+  dimensionId: CorpDimensionId | 'havacilik';
+  dimensionLabel: string;
+  competencyName: string;
+  linkedGeneralCompetencyId: string;
+  question: string;
+  questionEn: string;
+  whyAsked: string;
+  nonOpsTip: string;
+  strongExample: {
+    situation: string;
+    task: string;
+    action: string;
+    result: string;
+    competencyTie: string;
+  };
+  weakTrap: string;
+}
+
+export type DmDayStageKind =
+  | 'intro'
+  | 'mulakat'
+  | 'break'
+  | 'roleplay-brief'
+  | 'roleplay-prep'
+  | 'roleplay-run'
+  | 'plan-brief'
+  | 'plan-prep'
+  | 'plan-present'
+  | 'close';
+
+export interface DmDayStage {
+  step: number;
+  title: string;
+  durationMinutes: number;
+  cumulativeStart: number;
+  cumulativeEnd: number;
+  kind: DmDayStageKind;
+  guidance: string[];
+  avoidTraps: string[];
+  linkedRoute?: string;
+  linkedLabel?: string;
+}
+

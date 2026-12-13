@@ -1,5 +1,5 @@
 // Ana sayfa karar mantığı (UX-SPEC §2.2 / §2.3). Saf fonksiyonlar: girdi `ProgressInput`, çıktı öneri.
-import { articles, cases, feedbackTree, getCase, getRoleCase, getRolePlayScenario, levels, roleCases, rolePlayScenarios } from '../../data';
+import { articles, candidateRoleplays, cases, feedbackTree, getCandidateRoleplay, getCase, getRoleCase, getRolePlayScenario, levels, roleCases, rolePlayScenarios } from '../../data';
 import {
   getQuizScores,
   getReadArticles,
@@ -11,6 +11,8 @@ import {
 import { readStorage } from '../../lib/useLocalStorage';
 import type {
   BarsRecord,
+  CandidateInbasketRecord,
+  CandidateRpRecord,
   CaseRecord,
   DecisionRecord,
   FeedbackRecord,
@@ -51,6 +53,8 @@ export interface ProgressInput {
   decision: DecisionRecord | null;
   roleplays?: Record<string, RolePlayRecord | null | undefined>;
   roleCases?: Record<string, RoleCaseRecord | null | undefined>;
+  candidateRps?: Record<string, CandidateRpRecord | null | undefined>;
+  candidateInbasket?: CandidateInbasketRecord | null;
   simScores: Record<string, Pick<SimScore, 'at'> | undefined>;
 }
 
@@ -69,6 +73,8 @@ export function emptyProgressInput(now = Date.now()): ProgressInput {
     decision: null,
     roleplays: {},
     roleCases: {},
+    candidateRps: {},
+    candidateInbasket: null,
     simScores: {},
   };
 }
@@ -85,6 +91,10 @@ export function readProgressInput(now = Date.now(), snapshot?: Pick<ProgressSnap
   for (const rc of roleCases) {
     if (input.roleCases) input.roleCases[rc.id] = readStorage<RoleCaseRecord | null>('rcase:' + rc.id, null);
   }
+  for (const crp of candidateRoleplays) {
+    if (input.candidateRps) input.candidateRps[crp.id] = readStorage<CandidateRpRecord | null>('aday-rp:' + crp.id, null);
+  }
+  input.candidateInbasket = readStorage<CandidateInbasketRecord | null>('aday-plan', null);
   input.orce = readStorage<OrceRecord | null>('orce', null);
   input.bars = readStorage<BarsRecord | null>('bars', null);
   input.feedback = readStorage<FeedbackRecord | null>('feedback', null);
@@ -275,6 +285,26 @@ export function collectResumeCandidates(input: ProgressInput): ResumeCandidate[]
         updatedAt: parseTime(r.updatedAt),
       });
     }
+  }
+  for (const [id, r] of Object.entries(input.candidateRps ?? {})) {
+    if (r && !r.unlocked && typeof r.notes === 'string' && r.notes.trim() !== '') {
+      out.push({
+        kind: 'sim',
+        title: `Aday RP: ${getCandidateRoleplay(id)?.title ?? id} · hazırlık notun var`,
+        to: `/aday/ekip-etkilesimi/${id}`,
+        updatedAt: parseTime(r.updatedAt),
+      });
+    }
+  }
+  const plan = input.candidateInbasket;
+  if (plan && !plan.revealed && plan.decisions && Object.keys(plan.decisions).length > 0) {
+    const done = Object.keys(plan.decisions).length;
+    out.push({
+      kind: 'case',
+      title: `Planlama (In-Basket) · ${done}/12 madde taslağı`,
+      to: '/aday/planlama',
+      updatedAt: parseTime(plan.updatedAt),
+    });
   }
 
   // E — araç taslağı
