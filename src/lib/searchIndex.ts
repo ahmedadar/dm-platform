@@ -33,6 +33,9 @@ const modules = import.meta.glob(
     '../data/candidateModel.ts',
     '../data/candidateRoleplays.ts',
     '../data/candidateStar.ts',
+    '../data/candidateCrisis.ts',
+    '../data/candidatePsychometric.ts',
+    '../data/candidateDomainKnowledge.ts',
   ],
   { eager: true },
 ) as Record<string, Record<string, unknown>>;
@@ -115,6 +118,45 @@ export function getSearchIndex(): SearchEntry[] {
           `STAR · ${str(sq.competencyName)}`,
           `/aday/mulakat?q=${encodeURIComponent(str(sq.id))}`,
           `${str(sq.questionEn)} ${str(sq.competencyName)} ${str(sq.dimensionLabel)} star mulakat`,
+        ),
+      );
+    }
+  }
+  for (const kr of listFrom('candidateCrisis.ts', 'crisisScenarios')) {
+    if (str(kr.id) && str(kr.title)) {
+      out.push(
+        entry(
+          'aday',
+          str(kr.title),
+          `Kriz Simülatörü · ${str(kr.category)}`,
+          `/aday/kriz-simulatoru?c=${encodeURIComponent(str(kr.id))}`,
+          `${str(kr.context)} ${str(kr.category)} kriz simulatoru`,
+        ),
+      );
+    }
+  }
+  for (const sjt of listFrom('candidatePsychometric.ts', 'sjtScenarios')) {
+    if (str(sjt.id) && str(sjt.title)) {
+      out.push(
+        entry(
+          'aday',
+          str(sjt.title),
+          `SJT · ${str(sjt.competencyLabel)}`,
+          '/aday/psikometrik-sjt',
+          `${str(sjt.context)} ${str(sjt.competencyLabel)} psikometrik sjt durumsal yargi`,
+        ),
+      );
+    }
+  }
+  for (const proc of listFrom('candidateDomainKnowledge.ts', 'stationProcessCards')) {
+    if (str(proc.id) && str(proc.title)) {
+      out.push(
+        entry(
+          'aday',
+          str(proc.title),
+          `Alan Bilgisi · ${str(proc.category)}`,
+          '/aday/alan-bilgisi',
+          `${str(proc.summary)} ${str(proc.category)} havacilik istasyon surec`,
         ),
       );
     }

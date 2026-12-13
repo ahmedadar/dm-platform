@@ -1,17 +1,21 @@
 import { useEffect, useMemo, useState } from 'react';
 import {
   AlertTriangle,
+  Award,
   Ban,
   Calculator,
   CalendarClock,
+  Check,
   CheckCircle2,
   Clock,
+  Copy,
   LockOpen,
   Pause,
   Play,
   RotateCcw,
   ShieldAlert,
   ShieldCheck,
+  Sparkles,
   Trash2,
   Users,
 } from 'lucide-react';
@@ -25,6 +29,7 @@ import {
   PageHeader,
   Select,
   Tabs,
+  type BadgeTone,
   type SelectOption,
   type TabItem,
 } from '../../components/ui';
@@ -34,6 +39,8 @@ import {
   stationInbasketScenario,
 } from '../../data';
 import type { InbasketActionType, InbasketPriorityTier } from '../../data/types';
+import { buildInbasketFeedbackPackage, type AiFeedbackLang } from '../../lib/aiBridge';
+import { evaluateInbasketPlan } from '../../lib/feedbackEngine';
 import { useLocalStorage } from '../../lib/useLocalStorage';
 import type { CandidateInbasketDecision, CandidateInbasketRecord } from '../learn/records';
 import { Breadcrumb } from '../library/Breadcrumb';
@@ -67,12 +74,45 @@ function hasAnyInput(d?: CandidateInbasketDecision): boolean {
   return Boolean(d?.action || d?.tier || d?.delegateNote?.trim() || d?.rationale?.trim());
 }
 
+async function copyText(text: string): Promise<boolean> {
+  try {
+    if (navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(text);
+      return true;
+    }
+  } catch {
+    // Fallback aşağıda
+  }
+  try {
+    const area = document.createElement('textarea');
+    area.value = text;
+    area.setAttribute('readonly', '');
+    area.style.position = 'fixed';
+    area.style.opacity = '0';
+    document.body.appendChild(area);
+    area.select();
+    const ok = document.execCommand('copy');
+    document.body.removeChild(area);
+    return ok;
+  } catch {
+    return false;
+  }
+}
+
+const HIGHLIGHT_TONE_BADGE: Record<'ok' | 'warn' | 'risk', { label: string; tone: BadgeTone }> = {
+  ok: { label: 'Geçti', tone: 'success' },
+  warn: { label: 'Geliştir', tone: 'warning' },
+  risk: { label: 'Kritik Risk', tone: 'danger' },
+};
+
 export default function CandidateInbasketPage() {
   const scenario = stationInbasketScenario;
   const [record, setRecord] = useLocalStorage<CandidateInbasketRecord>(STORAGE_KEY, {});
   const [filter, setFilter] = useState<ItemFilter>('all');
   const [confirmEmptyReveal, setConfirmEmptyReveal] = useState(false);
   const [confirmReset, setConfirmReset] = useState(false);
+  const [aiLang, setAiLang] = useState<AiFeedbackLang>('tr');
+  const [copiedPackage, setCopiedPackage] = useState(false);
 
   // Canlı sayaç (15:00 Hazırlık / 10:00 Sunum)
   const [timerMode, setTimerMode] = useState<TimerMode>('prep');
@@ -187,6 +227,22 @@ export default function CandidateInbasketPage() {
     setRecord({});
     setConfirmEmptyReveal(false);
     setConfirmReset(false);
+  };
+
+  // Yalnızca kilit açıldığında hesaplanan ve render edilen 100 puanlık yerel kural motoru
+  const feedbackReport = useMemo(() => {
+    if (!revealed) return null;
+    return evaluateInbasketPlan(scenario, decisions);
+  }, [decisions, revealed, scenario]);
+
+  const handleCopyAiPackage = async () => {
+    if (!feedbackReport) return;
+    const pkg = buildInbasketFeedbackPackage(scenario, decisions, feedbackReport, aiLang);
+    const ok = await copyText(pkg);
+    if (ok) {
+      setCopiedPackage(true);
+      window.setTimeout(() => setCopiedPackage(false), 2200);
+    }
   };
 
   // Yalnızca kilit açıldığında hesaplanan ve render edilen model denetim verileri
@@ -609,8 +665,149 @@ export default function CandidateInbasketPage() {
       </Card>
 
       {/* KRİTİK SPOILER KİLİDİ: revealed === false iken DOM'da KESİNLİKLE render edilmez */}
-      {revealed && audit && (
+      {revealed && audit && feedbackReport && (
         <div className="ct-section" id="inbasket-model-solution">
+          {/* Katman 1: 100 Puanlık Otomatik Kural & Gerekçe Denetim Raporu + Katman 2 AI Paketi */}
+          <Card as="section" className="ct-section" aria-labelledby="inbasket-rule-report-heading">
+            <div className="ct-section__head">
+              <h2 id="inbasket-rule-report-heading" className="ct-section__title">
+                <Award size={20} aria-hidden="true" />
+                <span>100 Puanlık Otomatik Kural &amp; Gerekçe Denetim Raporu</span>
+              </h2>
+              <div className="ct-meta-row">
+                <Badge
+                  tone={
+                    feedbackReport.safetyViolation
+                      ? 'danger'
+                      : feedbackReport.barsBand === '4–5'
+                        ? 'success'
+                        : feedbackReport.barsBand === '3'
+                          ? 'accent'
+                          : 'warning'
+                  }
+                >
+                  <span className="ct-mono">
+                    {feedbackReport.totalScore} / 100 · BARS Bandı {feedbackReport.barsBand}
+                  </span>
+                </Badge>
+              </div>
+            </div>
+
+            <div className="ct-stat-strip">
+              <div className="ct-stat-pill">
+                <span className="ct-stat-pill__label">Emniyet</span>
+                <span className="ct-stat-pill__value">
+                  {feedbackReport.breakdown.safety} / 30
+                </span>
+              </div>
+              <div className="ct-stat-pill">
+                <span className="ct-stat-pill__label">Öncelik ve Sahte ACİL</span>
+                <span className="ct-stat-pill__value">
+                  {feedbackReport.breakdown.priority} / 25
+                </span>
+              </div>
+              <div className="ct-stat-pill">
+                <span className="ct-stat-pill__label">Yetki Sınırı</span>
+                <span className="ct-stat-pill__value">
+                  {feedbackReport.breakdown.authority} / 20
+                </span>
+              </div>
+              <div className="ct-stat-pill">
+                <span className="ct-stat-pill__label">Delegasyon &amp; Gerekçe</span>
+                <span className="ct-stat-pill__value">
+                  {feedbackReport.breakdown.rationale} / 25
+                </span>
+              </div>
+            </div>
+
+            {/* Hızlı Kural Bayrak Özeti */}
+            <div className="ct-meta-row">
+              <Badge tone={feedbackReport.safetyViolation ? 'danger' : 'success'}>
+                Emniyet İhlali: {feedbackReport.safetyViolation ? 'Var (Tavan 1–2)' : 'Yok'}
+              </Badge>
+              <Badge tone={feedbackReport.fakeUrgentFell ? 'danger' : 'success'}>
+                Sahte ACİL Tuzağı: {feedbackReport.fakeUrgentFell ? 'Düşüldü' : 'Korundu'}
+              </Badge>
+              <Badge tone={feedbackReport.authorityOverreachIds.length > 0 ? 'danger' : 'success'}>
+                Yetki Aşımı: {feedbackReport.authorityOverreachIds.length}
+              </Badge>
+              <Badge tone={feedbackReport.weakDelegationIds.length > 0 ? 'warning' : 'success'}>
+                Eksik Delegasyon: {feedbackReport.weakDelegationIds.length}
+              </Badge>
+              <Badge tone={feedbackReport.weakRationaleIds.length > 0 ? 'warning' : 'success'}>
+                Zayıf Gerekçe: {feedbackReport.weakRationaleIds.length}
+              </Badge>
+            </div>
+
+            {/* Teşhis Kartları (highlights) */}
+            <div className="ct-diag-grid">
+              {feedbackReport.highlights.map((hl) => {
+                const st = HIGHLIGHT_TONE_BADGE[hl.tone];
+                return (
+                  <div
+                    key={hl.title}
+                    className={`ct-diag-card ct-diag-card--${hl.tone}`}
+                  >
+                    <div className="ct-diag-card__head">
+                      <span>{hl.title}</span>
+                      <Badge tone={st.tone}>{st.label}</Badge>
+                    </div>
+                    <p className="ct-diag-card__detail">{hl.detail}</p>
+                  </div>
+                );
+              })}
+            </div>
+
+            {/* Katman 2: Planımla AI Geri Bildirim Paketi Kopyala */}
+            <div className="ct-ai-bridge">
+              <div className="ct-ai-bridge__text">
+                <span className="ct-ai-bridge__title">
+                  <Sparkles size={15} aria-hidden="true" />
+                  <span>Katman 2 — Planımla AI Geri Bildirim Paketi</span>
+                </span>
+                <p className="ct-muted">
+                  12 kararını, delegasyon/gerekçe notlarını, 100 puanlık kural denetimini ve BARS değerlendirme şemasını panoya kopyala.
+                </p>
+              </div>
+              <div className="ct-actions-group">
+                <div className="ct-segmented" role="group" aria-label="In-Basket AI paketi dili">
+                  <button
+                    type="button"
+                    className="ct-segmented__btn"
+                    aria-pressed={aiLang === 'tr'}
+                    onClick={() => setAiLang('tr')}
+                  >
+                    TR
+                  </button>
+                  <button
+                    type="button"
+                    className="ct-segmented__btn"
+                    aria-pressed={aiLang === 'en'}
+                    onClick={() => setAiLang('en')}
+                  >
+                    EN
+                  </button>
+                </div>
+                <Button
+                  variant="primary"
+                  size="sm"
+                  icon={
+                    copiedPackage ? (
+                      <Check size={16} aria-hidden="true" />
+                    ) : (
+                      <Copy size={16} aria-hidden="true" />
+                    )
+                  }
+                  onClick={handleCopyAiPackage}
+                >
+                  {copiedPackage
+                    ? 'Paket Kopyalandı'
+                    : 'Planımla AI Geri Bildirim Paketi Kopyala'}
+                </Button>
+              </div>
+            </div>
+          </Card>
+
           {/* Otomatik Uyum Özeti + 3 Kritik Kapı Denetimi */}
           <Card as="section" className="ct-section">
             <div className="ct-section__head">

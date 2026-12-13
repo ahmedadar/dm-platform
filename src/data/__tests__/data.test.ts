@@ -4,7 +4,9 @@ import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import {
   articles,
+  AVIATION_QUIZ_TOPICS,
   aviationCompetencies,
+  aviationQuizQuestions,
   barsCases,
   baseCandidateRoleplays,
   buildCandidateDebriefPrompt,
@@ -12,9 +14,12 @@ import {
   candidateRoleplays,
   cases,
   competencies,
+  consistencyDimensions,
+  consistencyItems,
   corpCompetencies,
   corpDimensions,
   corporateValues,
+  crisisScenarios,
   crossThemeMappings,
   decisionOutcomes,
   decisionQuestions,
@@ -29,6 +34,7 @@ import {
   getCandidateRoleplay,
   getCase,
   getCompetency,
+  getCrisisScenario,
   getExercise,
   getLevel,
   getRoleCase,
@@ -41,9 +47,14 @@ import {
   roleCases,
   rolePlayScenarios,
   rolePlayVersions,
+  sjtScenarios,
+  standardDelayCodes,
   STAR_CHECKLIST_ITEMS,
+  starImprovementQuestions,
+  starProbePatterns,
   starQuestions,
   stationInbasketScenario,
+  stationProcessCards,
   templates,
 } from '../index';
 
@@ -348,5 +359,55 @@ describe('aday hazırlık veri katmanı', () => {
     expect(total).toBe(150);
     expect(dmDayStages[0].cumulativeStart).toBe(0);
     expect(dmDayStages[dmDayStages.length - 1].cumulativeEnd).toBe(150);
+  });
+
+  it('kriz simülatörü (8x4), psikometrik & SJT (10+36), alan bilgisi (30+20+12) ve STAR probe (16+16) tutarlı ve marka-nötrdür', () => {
+    expect(crisisScenarios).toHaveLength(8);
+    expect(getCrisisScenario('kriz-ctot-irrops')).toBeDefined();
+    for (const c of crisisScenarios) {
+      expect(c.steps, c.id).toHaveLength(4);
+      for (const st of c.steps) {
+        expect(st.options, `${c.id}#${st.stepNo}`).toHaveLength(4);
+        expect(new Set(st.options.map((o) => o.quality))).toEqual(new Set([1, 2, 3, 4]));
+      }
+      for (const cid of c.linkedCompetencyIds) expect(getCompetency(cid), `${c.id}->${cid}`).toBeDefined();
+    }
+
+    expect(sjtScenarios).toHaveLength(10);
+    for (const s of sjtScenarios) {
+      expect(getCompetency(s.linkedCompetencyId), s.id).toBeDefined();
+      expect(s.options, s.id).toHaveLength(4);
+      expect(new Set(s.options.map((o) => o.effectiveness))).toEqual(new Set([1, 2, 3, 4]));
+      for (const o of s.options) expect(o.rationale.length, `${s.id}/${o.id}`).toBeGreaterThan(20);
+    }
+
+    expect(consistencyDimensions).toHaveLength(6);
+    expect(consistencyItems).toHaveLength(36);
+    const pairIds = new Set(consistencyItems.map((i) => i.pairId).filter(Boolean));
+    expect(pairIds.size).toBe(6);
+
+    expect(AVIATION_QUIZ_TOPICS).toHaveLength(5);
+    expect(aviationQuizQuestions).toHaveLength(30);
+    expect(standardDelayCodes).toHaveLength(20);
+    expect(stationProcessCards).toHaveLength(12);
+    for (const p of stationProcessCards) {
+      for (const cid of p.linkedCompetencyIds) expect(getCompetency(cid), `${p.id}->${cid}`).toBeDefined();
+    }
+
+    expect(starProbePatterns).toHaveLength(16);
+    expect(starImprovementQuestions).toHaveLength(16);
+
+    const serialized = JSON.stringify({
+      crisisScenarios,
+      sjtScenarios,
+      consistencyDimensions,
+      consistencyItems,
+      aviationQuizQuestions,
+      standardDelayCodes,
+      stationProcessCards,
+      starProbePatterns,
+      starImprovementQuestions,
+    });
+    expect(serialized).not.toMatch(/Nartio|Psylabs|Taurus|vertexaisearch/i);
   });
 });

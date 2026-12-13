@@ -63,8 +63,28 @@ export {
   INBASKET_PRIORITY_LABELS,
   stationInbasketScenario,
 } from './candidateInbasket';
-export { buildStarAiPrompt, STAR_CHECKLIST_ITEMS, starQuestions } from './candidateStar';
+export {
+  buildStarAiPrompt,
+  STAR_CHECKLIST_ITEMS,
+  starImprovementQuestions,
+  starProbePatterns,
+  starQuestions,
+} from './candidateStar';
 export { DM_DAY_TOTAL_MINUTES, dmDayStages } from './candidateSchedule';
+export { crisisScenarios, getCrisisScenario } from './candidateCrisis';
+export {
+  consistencyDimensions,
+  consistencyItems,
+  PSYCHOMETRIC_ETHICS_NOTE,
+  sjtScenarios,
+} from './candidatePsychometric';
+export {
+  AVIATION_QUIZ_TOPICS,
+  aviationQuizQuestions,
+  DOMAIN_TRANSPARENCY_NOTE,
+  standardDelayCodes,
+  stationProcessCards,
+} from './candidateDomainKnowledge';
 
 export const getCompetency = (id: string): Competency | undefined => competencies.find((c) => c.id === id);
 export const getExercise = (id: ExerciseId | string): Exercise | undefined => exercises.find((e) => e.id === id);

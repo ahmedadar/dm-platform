@@ -138,6 +138,29 @@ export interface CandidateDayRecord {
   updatedAt?: string;
 }
 
+export interface CandidateCrisisRecord {
+  selectedOptionIds?: Record<number, string>;
+  rationales?: Record<number, string>;
+  lockedSteps?: number[];
+  completed?: boolean;
+  updatedAt?: string;
+}
+
+export interface CandidatePsychometricRecord {
+  sjtAnswers?: Record<string, { best?: 'A' | 'B' | 'C' | 'D'; worst?: 'A' | 'B' | 'C' | 'D' }>;
+  sjtSubmitted?: boolean;
+  consistencyAnswers?: Record<string, number>;
+  consistencySubmitted?: boolean;
+  consistencyElapsedSeconds?: number;
+  updatedAt?: string;
+}
+
+export interface CandidateDomainQuizRecord {
+  answers?: Record<string, number>;
+  checkedIds?: string[];
+  updatedAt?: string;
+}
+
 /** Kayıt değişimini (bu sekme veya başka sekme) izleyip yeniden okumayı tetikleyen sayaç. */
 export function useStorageTick(): number {
   const [tick, setTick] = useState(0);

@@ -9,10 +9,17 @@ import CandidateRolePlayDetailPage from '../CandidateRolePlayDetailPage';
 import CandidateInbasketPage from '../CandidateInbasketPage';
 import CandidateStarPage from '../CandidateStarPage';
 import CandidateDayRehearsalPage from '../CandidateDayRehearsalPage';
+import CandidateCrisisPage from '../CandidateCrisisPage';
+import CandidatePsychometricPage from '../CandidatePsychometricPage';
+import CandidateDomainPage from '../CandidateDomainPage';
 import {
+  aviationQuizQuestions,
   candidateRoleplays,
+  crisisScenarios,
   dmDayStages,
+  sjtScenarios,
   STAR_CHECKLIST_ITEMS,
+  starProbePatterns,
   starQuestions,
   stationInbasketScenario,
 } from '../../../data';
@@ -33,6 +40,9 @@ async function mount(path: string) {
           <Route path="/aday/ekip-etkilesimi/:id" element={<CandidateRolePlayDetailPage />} />
           <Route path="/aday/planlama" element={<CandidateInbasketPage />} />
           <Route path="/aday/mulakat" element={<CandidateStarPage />} />
+          <Route path="/aday/kriz-simulatoru" element={<CandidateCrisisPage />} />
+          <Route path="/aday/psikometrik-sjt" element={<CandidatePsychometricPage />} />
+          <Route path="/aday/alan-bilgisi" element={<CandidateDomainPage />} />
           <Route path="/aday/gun-provasi" element={<CandidateDayRehearsalPage />} />
         </Routes>
       </MemoryRouter>,
@@ -174,5 +184,51 @@ describe('Aday Hazırlık modülleri', () => {
     expect(el.textContent).toContain('10/150 dk');
     const saved = JSON.parse(localStorage.getItem('dm:aday-prova')!);
     expect(saved.completedSteps).toContain(1);
+  });
+
+  it('STAR Atölyesi canlı Ben/Biz analizi ve 16 Sıkıştırma (Probe) sekmesini çalıştırır', async () => {
+    const q = starQuestions[0];
+    const { el } = await mount(`/aday/mulakat?q=${q.id}`);
+    expect(el.textContent).toContain('Canlı STAR+I Geri Bildirim');
+
+    await click(findBtn(el, 'Sıkıştırma'));
+    expect(el.textContent).toContain(starProbePatterns[0].pattern);
+  });
+
+  it('Kriz Simülatörü 4 adımlı senaryoyu yürütür ve sonuçta 4 sütunlu geri bildirim açar', async () => {
+    const c = crisisScenarios[0];
+    const { el } = await mount(`/aday/kriz-simulatoru?c=${c.id}`);
+    expect(el.textContent).toContain(c.title);
+    expect(el.textContent).toContain(c.steps[0].event);
+
+    for (let i = 0; i < 4; i++) {
+      const optBtn = findBtn(el, c.steps[i].options[0].text.slice(0, 24));
+      await click(optBtn);
+      const lockBtn = findBtn(el, 'Kararı Kilitle ve Sonucu Gör');
+      await click(lockBtn);
+    }
+    expect(el.textContent).toContain('/ 16');
+    expect(el.textContent).toContain(c.communicationTemplate.slice(0, 20));
+  });
+
+  it('Psikometrik & SJT sayfası çift seçimli SJT ve 36 maddelik Tutarlılık sekmesini çalıştırır', async () => {
+    const { el } = await mount('/aday/psikometrik-sjt');
+    expect(el.textContent).toContain(sjtScenarios[0].title);
+    expect(el.textContent).toContain('En Etkili');
+    expect(el.textContent).toContain('En Az Etkili');
+
+    await click(findBtn(el, 'Tutarlılık'));
+    expect(el.textContent).toContain('0/36');
+  });
+
+  it('Alan Bilgisi sayfası 30 soruluk quizi, 20 gecikme kodunu ve 12 süreç kartını gösterir', async () => {
+    const { el } = await mount('/aday/alan-bilgisi');
+    expect(el.textContent).toContain(aviationQuizQuestions[0].question);
+
+    await click(findBtn(el, 'Gecikme Kodları'));
+    expect(el.textContent).toContain('Geç Check-in');
+
+    await click(findBtn(el, 'Süreç Kartları'));
+    expect(el.textContent).toContain('Turnaround');
   });
 });

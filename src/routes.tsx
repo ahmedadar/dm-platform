@@ -33,6 +33,9 @@ const CandidateRolePlayDetailPage = lazy(() => import('./features/candidate/Cand
 const CandidateInbasketPage = lazy(() => import('./features/candidate/CandidateInbasketPage'));
 const CandidateStarPage = lazy(() => import('./features/candidate/CandidateStarPage'));
 const CandidateDayRehearsalPage = lazy(() => import('./features/candidate/CandidateDayRehearsalPage'));
+const CandidateCrisisPage = lazy(() => import('./features/candidate/CandidateCrisisPage'));
+const CandidatePsychometricPage = lazy(() => import('./features/candidate/CandidatePsychometricPage'));
+const CandidateDomainPage = lazy(() => import('./features/candidate/CandidateDomainPage'));
 
 export function AppRoutes() {
   return (
@@ -74,6 +77,9 @@ export function AppRoutes() {
         <Route path="aday/ekip-etkilesimi/:id" element={<CandidateRolePlayDetailPage />} />
         <Route path="aday/planlama" element={<CandidateInbasketPage />} />
         <Route path="aday/mulakat" element={<CandidateStarPage />} />
+        <Route path="aday/kriz-simulatoru" element={<CandidateCrisisPage />} />
+        <Route path="aday/psikometrik-sjt" element={<CandidatePsychometricPage />} />
+        <Route path="aday/alan-bilgisi" element={<CandidateDomainPage />} />
         <Route path="aday/gun-provasi" element={<CandidateDayRehearsalPage />} />
 
         <Route path="*" element={<NotFoundPage />} />

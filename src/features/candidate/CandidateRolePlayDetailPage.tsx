@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import {
+  Activity,
   AlertTriangle,
   Check,
   CheckCircle2,
@@ -15,6 +16,7 @@ import {
   Play,
   RotateCcw,
   ShieldCheck,
+  Sparkles,
   Unlock,
 } from 'lucide-react';
 import {
@@ -31,6 +33,8 @@ import {
 } from '../../components/ui';
 import { buildCandidateDebriefPrompt, getCandidateRoleplay, getCompetency } from '../../data';
 import type { CandidateRpScenario, HiddenFactStatus, ReactionApproach } from '../../data/types';
+import { buildRpFeedbackPackage } from '../../lib/aiBridge';
+import { evaluateCandidateRp } from '../../lib/feedbackEngine';
 import { useLocalStorage } from '../../lib/useLocalStorage';
 import type { CandidateRpRecord } from '../learn/records';
 import { Breadcrumb } from '../library/Breadcrumb';
@@ -38,7 +42,7 @@ import './candidate.css';
 
 type PromptLang = 'tr' | 'en';
 type TimerMode = 'prep' | 'run';
-type CopyTarget = 'actor' | 'debrief' | null;
+type CopyTarget = 'actor' | 'debrief' | 'package' | null;
 
 const REACTION_TONES: Record<ReactionApproach, BadgeTone> = {
   empatik: 'success',
@@ -200,14 +204,22 @@ function CandidateRolePlayDetailContent({ scenario }: { scenario: CandidateRpSce
     [setRecord],
   );
 
-  const handleCopyPrompt = async (target: 'actor' | 'debrief') => {
+  const rpFeedback = useMemo(() => {
+    if (!unlocked) return null;
+    return evaluateCandidateRp(scenario, hiddenStatuses, checkedOutcomes, avoidedTraps);
+  }, [avoidedTraps, checkedOutcomes, hiddenStatuses, scenario, unlocked]);
+
+  const handleCopyPrompt = async (target: 'actor' | 'debrief' | 'package') => {
     setCopyError(null);
-    const text =
-      target === 'actor'
-        ? promptLang === 'tr'
-          ? scenario.aiPromptTr
-          : scenario.aiPromptEn
-        : buildCandidateDebriefPrompt(scenario, promptLang);
+    let text = '';
+    if (target === 'actor') {
+      text = promptLang === 'tr' ? scenario.aiPromptTr : scenario.aiPromptEn;
+    } else if (target === 'debrief') {
+      text = buildCandidateDebriefPrompt(scenario, promptLang);
+    } else {
+      if (!rpFeedback) return;
+      text = buildRpFeedbackPackage(scenario, record, rpFeedback, promptLang);
+    }
 
     const ok = await copyTextSafely(text);
     if (!ok) {
@@ -549,6 +561,119 @@ function CandidateRolePlayDetailContent({ scenario }: { scenario: CandidateRpSce
               Tekrar Kilitli Provaya Dön
             </Button>
           </div>
+
+          {/* Katman 1: Otomatik Etkileşim Teşhis Özeti + Katman 2 AI Paketi */}
+          {rpFeedback && (
+            <Card as="div" className="cand-eval-card" aria-labelledby="cand-rp-eval-heading">
+              <div className="cand-section__head">
+                <h3 id="cand-rp-eval-heading" className="cand-section__title cand-section__title--icon">
+                  <Activity size={18} aria-hidden="true" />
+                  <span>Otomatik Etkileşim Teşhis Özeti</span>
+                </h3>
+                <div className="cand-badges tabular-nums">
+                  <Badge
+                    tone={
+                      rpFeedback.authorityRisk
+                        ? 'danger'
+                        : rpFeedback.barsBand === '4–5'
+                          ? 'success'
+                          : rpFeedback.barsBand === '3'
+                            ? 'accent'
+                            : 'warning'
+                    }
+                  >
+                    {`${rpFeedback.totalScore} / 100 · BARS Bandı ${rpFeedback.barsBand}`}
+                  </Badge>
+                </div>
+              </div>
+
+              <div className="cand-eval-stats">
+                <div className="cand-eval-stat">
+                  <span className="cand-eval-stat__label">Toplam Skor</span>
+                  <span className="cand-eval-stat__value">{`${rpFeedback.totalScore} / 100`}</span>
+                </div>
+                <div className="cand-eval-stat">
+                  <span className="cand-eval-stat__label">Gizli Bilgi Keşfi</span>
+                  <span className="cand-eval-stat__value">{`%${rpFeedback.hiddenDiscoveryPct}`}</span>
+                </div>
+                <div className="cand-eval-stat">
+                  <span className="cand-eval-stat__label">İyi Sonuç</span>
+                  <span className="cand-eval-stat__value">{`%${rpFeedback.outcomePct}`}</span>
+                </div>
+                <div className="cand-eval-stat">
+                  <span className="cand-eval-stat__label">Tuzaktan Kaçınma</span>
+                  <span className="cand-eval-stat__value">{`%${rpFeedback.trapAvoidancePct}`}</span>
+                </div>
+              </div>
+
+              {rpFeedback.authorityRisk && (
+                <Callout variant="warning" title="Yetki / Fazla Söz Riski Uyarısı">
+                  <p>
+                    Yetki sınırını veya adalet/kural dengesini zorlayan tuzaklardan en az biri işaretlenmedi.
+                    Bir sonraki provada garanti, terfi veya kural tavizi sözü vermeden süreç ve takip tarihi netleştir.
+                  </p>
+                </Callout>
+              )}
+
+              <div className="cand-section">
+                <h4 className="cand-section__title">Sonraki Deneme İçin 3 Öncelikli Aksiyon</h4>
+                <ol className="cand-eval-actions">
+                  {rpFeedback.nextActions.map((action) => (
+                    <li key={action}>{action}</li>
+                  ))}
+                </ol>
+              </div>
+
+              <div className="cand-eval-bridge">
+                <div className="cand-eval-bridge__text">
+                  <span className="cand-eval-bridge__title">
+                    <Sparkles size={15} aria-hidden="true" />
+                    <span>Katman 2 — Notlarımla AI Değerlendirme Paketi</span>
+                  </span>
+                  <p className="cand-section__lead">
+                    Hazırlık ve öz-değerlendirme notlarını, gizli bilgi keşif tablonu ve yerel ön tanıyı seçili dilde tek pakette kopyala.
+                  </p>
+                </div>
+
+                <div className="cand-eval-bridge__controls">
+                  <div className="cand-filters" role="group" aria-label="AI değerlendirme paketi dili">
+                    <button
+                      type="button"
+                      className="cand-filter-btn"
+                      aria-pressed={promptLang === 'tr'}
+                      onClick={() => setPromptLang('tr')}
+                    >
+                      TR
+                    </button>
+                    <button
+                      type="button"
+                      className="cand-filter-btn"
+                      aria-pressed={promptLang === 'en'}
+                      onClick={() => setPromptLang('en')}
+                    >
+                      EN
+                    </button>
+                  </div>
+                  <Button
+                    variant="primary"
+                    size="sm"
+                    icon={
+                      copiedTarget === 'package' ? (
+                        <Check size={15} aria-hidden="true" />
+                      ) : (
+                        <Copy size={15} aria-hidden="true" />
+                      )
+                    }
+                    onClick={() => void handleCopyPrompt('package')}
+                  >
+                    {copiedTarget === 'package'
+                      ? 'Paket Kopyalandı'
+                      : 'Notlarımla AI Değerlendirme Paketi Kopyala'}
+                  </Button>
+                </div>
+              </div>
+            </Card>
+          )}
 
           {/* Gizli Bilgi Sayacı */}
           <div className="cand-counter-bar" role="status" aria-live="polite">

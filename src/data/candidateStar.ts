@@ -1,4 +1,4 @@
-import type { StarQuestion } from './types';
+import type { StarImprovementQuestion, StarProbePattern, StarQuestion } from './types';
 
 export const STAR_CHECKLIST_ITEMS: string[] = [
   'Soruya genel alışkanlık ("ben genelde şöyle yaparım") yerine doğrudan somut bir olayla girmek',
@@ -406,3 +406,297 @@ export function buildStarAiPrompt(question: StarQuestion, lang: 'tr' | 'en'): st
     '4. Kapanışta şunları ver: (a) 5 üzerinden puan ve gerekçe, (b) 3 somut düzeltme önerisi, (c) BENİM anlattığım hikâyenin uydurma rakam eklemeden sıkılaştırılmış 2 dakikalık revize metni.',
   ].join('\n');
 }
+
+export const starProbePatterns: StarProbePattern[] = [
+  {
+    id: 'SP-01',
+    pattern: 'Tam olarak sen ne yaptın? Ekip bağlamından ayırırsak senin bireysel katkın neydi?',
+    purpose:
+      '"Biz" dilini (We STAR) kırıp ekip başarısının içinden adayın bizzat üstlendiği karar ve eylem kanıtını ayrıştırmak.',
+    candidateTip:
+      'Ekip bağlamını tek cümlede bırakın; fiilleri hemen "Ben analiz ettim, ben taslağı hazırladım, ben paydaşı ikna ettim" şeklinde bireysel sahiplenmeye çevirin.',
+  },
+  {
+    id: 'SP-02',
+    pattern: 'Verdiğin rakamları biraz açar mısın; öncesinde durum tam olarak kaçtı, sonrası nasıl ölçüldü?',
+    purpose:
+      'Rakam doğrulama yapmak, baştan sona sayısal tutarlılığı test etmek ve etkinin tahmin değil gerçek ölçüm olduğunu doğrulamak.',
+    candidateTip:
+      'Başlangıç değeri, örneklem büyüklüğü, süre ve bitiş sonucunu tutarlı verin; kesin hatırlamadığınız bir yüzdeyi uydurmak yerine bildiğiniz net veriyi paylaşın.',
+  },
+  {
+    id: 'SP-03',
+    pattern: 'Karşı taraf veya ekipten biri önerine itiraz ettiğinde tam olarak ne söyledi ve sen nasıl yanıt verdin?',
+    purpose:
+      'Karşıt görüş ve itiraz anındaki gerçek diyalogu görmek; adayın savunmaya mı geçtiğini yoksa yapıcı iletişim mi kurduğunu ölçmek.',
+    candidateTip:
+      '"Yapıcı yaklaştım" gibi sıfatlar yerine somut akışı aktarın: gelen temel itirazı, sorduğunuz soruyu ve sunduğunuz ortak çözüm cümlesini özetleyin.',
+  },
+  {
+    id: 'SP-04',
+    pattern: 'Neden özellikle o yolu seçtin? Masadaki diğer seçenekler neydi ve onları hangi gerekçeyle eledin?',
+    purpose:
+      'Alternatifleri eleme gerekçesini, karar verme kalitesini ve analitik muhakeme derinliğini test etmek.',
+    candidateTip:
+      'Değerlendirdiğiniz en az iki gerçekçi alternatifi ve seçtiğiniz yolun zaman, risk, maliyet veya kalite açısından üstünlüğünü net kıyaslayın.',
+  },
+  {
+    id: 'SP-05',
+    pattern: 'Bu süreçte kendi hatan, geç fark ettiğin bir nokta veya eksik kaldığın bir karar oldu mu?',
+    purpose:
+      'Başarısızlık ve hata sahiplenme olgunluğunu, savunmacılık düzeyini ve hesap verebilirliği değerlendirmek.',
+    candidateTip:
+      '"Hiç hatam olmadı" veya suçu dış koşullara atma tuzağına düşmeyin; yönetilebilir bir eksiğinizi bahanesiz kabul edip bundan çıkardığınız kalıcı uygulamayı ekleyin.',
+  },
+  {
+    id: 'SP-06',
+    pattern: 'Süre yetmediğinde neyden vazgeçtin? Zaman baskısında hangi ödünleşimi (trade-off) yaptın?',
+    purpose:
+      'Zaman baskısında önceliklendirme kriterlerini, kritik olanı koruyup düşük etkili işleri erteleme becerisini ölçmek.',
+    candidateTip:
+      'Her şeyi aynı anda kusursuz yaptığınızı iddia etmeyin; emniyet/kalite gibi taviz verilmez kriterleri koruyup hangi ikincil kapsamı veya toplantıyı ertelediğinizi açıklayın.',
+  },
+  {
+    id: 'SP-07',
+    pattern: 'Bu adımı atarken kendi yetki sınırında mıydın, yoksa kimin onayını ne zaman aldın?',
+    purpose:
+      'Yetki sınırı bilincini, prosedürlere saygıyı ve inisiyatif ile kontrolsüz karar arasındaki dengeyi test etmek.',
+    candidateTip:
+      'Kendi yetkinizde hızla aldığınız aksiyonlarla üst onay/eskalasyon gerektiren kararları net ayırın; onay alırken sadece sorun değil öneri götürdüğünüzü belirtin.',
+  },
+  {
+    id: 'SP-08',
+    pattern: 'En çok direnen paydaş ilk seferde ikna olmasaydı B planın neydi, direnci tam olarak nasıl aştın?',
+    purpose:
+      'İkna direncini aşma stratejisini, karşı tarafın kaygısını okuma becerisini ve esnek müzakere hazırlığını görmek.',
+    candidateTip:
+      'Israr etmek yerine direncin arkasındaki kaygıyı nasıl dinlediğinizi ve pilot deneme, kademeli geçiş ya da veri kanıtı gibi düşük riskli adımlarla nasıl güven kurduğunuzu anlatın.',
+  },
+  {
+    id: 'SP-09',
+    pattern: 'Aldığın zor geri bildirimden sonra çalışma alışkanlığında somut olarak neyi değiştirdin ve işe yaradığını nasıl anladın?',
+    purpose:
+      'Geri bildirim sonrası davranış değişikliğinin sözde kalıp kalmadığını ve dış gözlemle doğrulanıp doğrulanmadığını ölçmek.',
+    candidateTip:
+      '"Daha dikkatli olmaya başladım" yerine koyduğunuz somut kuralı (ör. toplantı başında önce ekibi dinleme) ve birkaç hafta sonra geri bildirimi veren kişiden aldığınız teyidi paylaşın.',
+  },
+  {
+    id: 'SP-10',
+    pattern: 'Hedefi tutturmak için kuralı bir defalık esnetmen istenseydi ne yapardın; hız ile emniyet/kalite çakıştığında sınırı nereye koydun?',
+    purpose:
+      'Emniyet ve kritik standartlar ile operasyonel hız arasındaki ikilemde adayın kırmızı çizgisini ve çözüm üretme kapasitesini test etmek.',
+    candidateTip:
+      'Standarttan asla taviz vermediğinizi net ifade edin; ancak sadece "hayır" deyip durmadığınızı, hızlı tarama/alternatif plan ve şeffaf paydaş iletişimiyle süreci nasıl yönettiğinizi gösterin.',
+  },
+  {
+    id: 'SP-11',
+    pattern: 'Farklı kuşaktan, deneyim düzeyinden veya çalışma kültüründen kişiler bu durumda nasıl tepki verdi; ortak dili nasıl kurdun?',
+    purpose:
+      'Kültürel ve kuşak farkı yönetimini, kapsayıcı liderliği ve farklı çalışma tarzlarını ortak hedefe hizalama becerisini ölçmek.',
+    candidateTip:
+      'Genelleme yapmadan somut tarz farkını (ör. hızlı dijital iletişim vs. detaylı yüz yüze teyit) tanımlayın; tarafları etiketlemeden ortak çalışma kuralı ve rol dengesi kurduğunuzu anlatın.',
+  },
+  {
+    id: 'SP-12',
+    pattern: 'O anlık sorunu çözmek dışında, aynı kök nedenin bir ay sonra tekrar etmemesi için hangi kalıcı önlemi aldın?',
+    purpose:
+      'Tekrarlanan kök neden önleme yaklaşımını; yangın söndürme ile sistemik problem çözme arasındaki farkı ayırt etmek.',
+    candidateTip:
+      'Anlık kurtarmayı kısa tutun; kök nedeni hangi veriyle doğruladığınızı ve tekrarı önleyen kontrol listesi, doğrulama kuralı veya süreç değişikliğini öne çıkarın.',
+  },
+  {
+    id: 'SP-13',
+    pattern: 'Karar anında hangi veriler eksikti? Belirsizliği yönetmek için hangi varsayımları kurdun ve riski nasıl sınırladın?',
+    purpose:
+      'Belirsiz veride karar alma cesaretini, analiz felcine düşmeden en kritik göstergelere odaklanma ve risk sınırlandırma yetkinliğini ölçmek.',
+    candidateTip:
+      'Hangi verinin eksik olduğunu şeffafça söyleyin; karar için baktığınız en kritik 2–3 veriyi, hızlı doğrulama kaynağınızı ve olası yan etkiyi sınırlayan geri dönüş planınızı belirtin.',
+  },
+  {
+    id: 'SP-14',
+    pattern: 'Kurduğun bu iyileştirme veya yeni düzen senden sonra da yaşamaya devam etti mi, ekip bunu nasıl sahiplendi?',
+    purpose:
+      'Süreç iyileştirmenin kalıcılığını, kişiye bağımlı kalmadan standartlaşma ve kurumsal sahiplenme düzeyini test etmek.',
+    candidateTip:
+      'Çözümü yazılı şablona, kısa rehbere, eğitim/oryantasyon adımına veya düzenli takip ritmine nasıl bağladığınızı ve sonraki aylardaki kullanım oranını paylaşın.',
+  },
+  {
+    id: 'SP-15',
+    pattern: 'Ortamın en gergin olduğu o dakikada senin sakin kaldığını ekiptekiler veya müşteri hangi davranışından anladı?',
+    purpose:
+      'Krizde soğukkanlılık kanıtını soyut iddiadan ("sakindim") çıkarıp gözlemlenebilir davranışa ve ekip üzerindeki etkiye indirgemek.',
+    candidateTip:
+      '"Ben hiç stres olmam" demeyin; ses tonunuzu düşürmek, kısa bir mola/toplanma almak, suçlamayı kesip görevleri 3 net adıma bölmek gibi gözlemlenebilir davranışları anlatın.',
+  },
+  {
+    id: 'SP-16',
+    pattern: 'Aynı olayla bugün tekrar karşılaşsan, elindeki bugünkü deneyimle hangi adımı farklı yapardın?',
+    purpose:
+      'Öz farkındalığı, deneyimi yeni bağlama aktarma (öğrenme çevikliği) kapasitesini ve sürekli gelişim zihniyetini ölçmek.',
+    candidateTip:
+      '"Hiçbir şeyi farklı yapmazdım" demeyin; daha erken paydaş hizalaması veya ön pilot gibi gerçekçi bir geliştirme noktası söyleyip bunu sonraki bir işte nasıl uyguladığınızı ekleyin.',
+  },
+];
+
+export const starImprovementQuestions: StarImprovementQuestion[] = [
+  {
+    id: 'SI-01',
+    question: 'Mevcut işinde veya önceki rolünde verimsiz olduğunu fark edip iyileştirdiğin en önemli süreç hangisiydi?',
+    probes: [
+      'Verimsizliği tam olarak hangi somut veri veya gözlemle tespit ettin?',
+      'İyileştirme öncesi ve sonrası arasındaki ölçülebilir fark ne oldu?',
+    ],
+    lookFor:
+      'Talimat beklemeden verimsizliği fark etme, veriyle kanıtlama, net bireysel eylem ve öncesi/sonrası ölçülebilir sonuç.',
+  },
+  {
+    id: 'SI-02',
+    question: 'Herkesin "zaten hep böyle yapılır" dediği bir alışkanlığı sorgulayıp değiştirdiğin bir durumu anlatır mısın?',
+    probes: [
+      'Statükoyu değiştirmeye çalışırken kimlerden ve hangi gerekçeyle direnç gördün?',
+      'Yeni uygulamanın eski alışkanlığa dönmeden kalıcı olmasını nasıl sağladın?',
+    ],
+    lookFor:
+      'Statükoyu yapıcı biçimde sorgulama cesareti, direnci veri ve empatiyle aşma, değişikliği standartlaştırma.',
+  },
+  {
+    id: 'SI-03',
+    question: 'Maliyet veya zaman tasarrufu sağlayan somut bir süreç iyileştirmeni anlatır mısın?',
+    probes: [
+      'Elde ettiğin zaman veya maliyet tasarrufunu tam olarak nasıl hesapladın?',
+      'Bu hızlanma veya tasarruf, kalite ya da emniyet standardını nasıl etkiledi?',
+    ],
+    lookFor:
+      'Operasyonel ve ticari farkındalık, doğrulanabilir hesaplama mantığı ve verimlilik-kalite dengesini koruma.',
+  },
+  {
+    id: 'SI-04',
+    question: 'Hata oranını veya tekrar iş (rework) miktarını kalıcı olarak düşürdüğün bir çalışmanı paylaşır mısın?',
+    probes: [
+      'Önceki geçici çözümler neden işe yaramamıştı ve gerçek kök nedeni nasıl buldun?',
+      'Değişiklikten sonraki aylarda hata oranının kalıcı düştüğünü nasıl doğruladın?',
+    ],
+    lookFor:
+      'Semptom yerine kök nedene inme, tek seferlik düzeltme yerine kalıcı ön kontrol mekanizması kurma ve takip ölçümü.',
+  },
+  {
+    id: 'SI-05',
+    question: 'Manuel yürütülen bir işi standartlaştırdığın, dijitalleştirdiğin veya otomatikleştirdiğin bir örneği anlat.',
+    probes: [
+      'Çözümü tasarlarken hangi alternatif araç veya yöntemleri değerlendirip eledin?',
+      'Ekibin yeni şablona veya dijital araca geçişini ve kullanımını nasıl yönettin?',
+    ],
+    lookFor:
+      'Pratik dijital/araç okuryazarlığı, karmaşık olmayan uygulanabilir çözüm seçimi ve ekip adaptasyonunu yönetme.',
+  },
+  {
+    id: 'SI-06',
+    question: 'İç veya dış müşteri bekleme süresini ya da memnuniyetsizliğini azalttığın bir süreç geliştirmesini anlatır mısın?',
+    probes: [
+      'Müşteri yolculuğundaki en büyük darboğaz hangi adımdı ve bunu nasıl doğruladın?',
+      'Değişiklik sonrası müşteriden veya ilgili birimden nasıl bir geri bildirim aldın?',
+    ],
+    lookFor:
+      'Müşteri perspektifinden süreç haritalama, kök darboğazı kaldırma ve doğrudan deneyim puanı/bekleme süresi iyileşmesi.',
+  },
+  {
+    id: 'SI-07',
+    question: 'Başka bir departmanla ortak yürütülen ve aksayan bir iş akışını nasıl iyileştirdin?',
+    probes: [
+      'Diğer birimin kendi önceliklerini anlayıp onları değişikliğe nasıl ikna ettin?',
+      'Yeni iş akışında teslim noktaları ve sorumluluk sınırlarını nasıl netleştirdin?',
+    ],
+    lookFor:
+      'Siloları aşan çapraz fonksiyonlu iş birliği, ortak hedef dili kurma ve net rol/teslim sınırı tanımlama.',
+  },
+  {
+    id: 'SI-08',
+    question: 'Küçük ama yüksek etkili (hızlı kazanım / quick win) bir iyileştirme örneği verebilir misin?',
+    probes: [
+      'Diğerlerinin gözden kaçırdığı bu hızlı kazanım fırsatını nasıl fark ettin?',
+      'Uygulamaya alma süresi ne kadardı ve kısa vadede hangi somut etkiyi yarattı?',
+    ],
+    lookFor:
+      'Sürekli iyileştirme refleksi, pratiklik ve düşük efor/sıfır bürokrasi ile yüksek operasyonel değer üretme.',
+  },
+  {
+    id: 'SI-09',
+    question: 'Önerdiğin ama ilk seferde onay almayan veya başarısız olan bir iyileştirme fikrini anlatır mısın?',
+    probes: [
+      'Fikrin ilk aşamada neden kabul görmedi veya sahada neden beklendiği gibi çalışmadı?',
+      'Bu deneyimden sonra yaklaşımını nasıl revize ettin ya da hangi somut dersi çıkardın?',
+    ],
+    lookFor:
+      'Duygusal dayanıklılık, eleştiriyi kişisel algılamadan veriye/pilota dönüştürme ve ikinci denemede öğrenme transferi.',
+  },
+  {
+    id: 'SI-10',
+    question: 'Mevcut veya önceki rolünde bugüne kadar yaptığın en büyük iş geliştirme ya da kalıcı yenilik nedir?',
+    probes: [
+      'Bu çalışmada ekip desteği dışında doğrudan senin bireysel sahipliğin ve kritik kararın neydi?',
+      'Senden sonra da aynı kalitede işlemesi için hangi dokümantasyon veya takip ritmini bıraktın?',
+    ],
+    lookFor:
+      'Yüksek etki alanı, abartısız ve net bireysel katkı kanıtı ile kurumsal sürdürülebilirlik odağı.',
+  },
+  {
+    id: 'SI-11',
+    question: 'Raporlama, takip veya erken uyarı mekanizmalarında yaptığın bir iyileştirmeyi anlatır mısın?',
+    probes: [
+      'Eski takip düzeninde hangi kritik bilgi eksikti veya geç görülüyordu?',
+      'Kurduğun yeni mekanizma hangi operasyonel kararın daha erken ve doğru alınmasını sağladı?',
+    ],
+    lookFor:
+      'Veri odaklı yönetim alışkanlığı, gürültü yerine kritik göstergelere odaklanma ve karar kalitesine somut katkı.',
+  },
+  {
+    id: 'SI-12',
+    question: 'Ekibin günlük rutininde zaman kaybettiren bir darboğazı nasıl tespit edip çözdün?',
+    probes: [
+      'Ekip arkadaşlarının saha görüşünü ve itirazlarını çözüm tasarımına nasıl dahil ettin?',
+      'Çözüm sonrası haftalık veya aylık kaç saatlik kapasite kazanımı elde ettiniz?',
+    ],
+    lookFor:
+      'Katılımcı problem çözme, masabaşı varsayım yerine saha gözlemi ve ekibe dönen ölçülebilir kapasite artışı.',
+  },
+  {
+    id: 'SI-13',
+    question: 'Bir emniyet, iş güvenliği, kalite veya uyum (compliance) riskini azaltmak için değiştirdiğin bir süreci anlat.',
+    probes: [
+      'Risk henüz bir olaya dönüşmeden sinyali ilk nasıl fark ettin?',
+      'Eklediğin yeni kontrol adımının günlük operasyonu gereksiz yere yavaşlatmamasını nasıl sağladın?',
+    ],
+    lookFor:
+      'Proaktif emniyet ve risk bilinci, önleyici kontrol tasarımı ile operasyonel akışkanlık arasında dengeli çözüm.',
+  },
+  {
+    id: 'SI-14',
+    question: 'Kısıtlı bütçe veya sıfır ek maliyetle gerçekleştirdiğin bir süreç iyileştirmesi var mı?',
+    probes: [
+      'Ek kaynak veya yeni yazılım olmadan mevcut araç ve yetkinlikleri nasıl farklı değerlendirdin?',
+      'Elde ettiğin sonuç başlangıçtaki beklentini karşıladı mı, hangi kısıtlarla kaldın?',
+    ],
+    lookFor:
+      'Kaynak verimliliği, mazeret üretmek yerine eldeki imkânlarla yaratıcı çözüm geliştirme ve gerçekçi sonuç değerlendirmesi.',
+  },
+  {
+    id: 'SI-15',
+    question: 'Şu anki işinde yarın yetkin olsa ilk değiştireceğin süreç ne olurdu ve bugüne kadar bunun için ne yaptın?',
+    probes: [
+      'Bu sürecin bugüne kadar iyileştirilmesinin önündeki gerçek operasyonel veya yapısal engel nedir?',
+      'Tam yetkin olmasa bile şimdiye kadar attığın somut bir ön adım veya hazırladığın bir öneri oldu mu?',
+    ],
+    lookFor:
+      'Mevcut işe eleştirel ve yapıcı bakış, gerçekçi kısıt analizi ve sadece teorik konuşmak yerine somut ön inisiyatif kanıtı.',
+  },
+  {
+    id: 'SI-16',
+    question: 'Yaptığın bir iyileştirmenin diğer ekiplere veya farklı lokasyonlara yayıldığı bir örnek oldu mu?',
+    probes: [
+      'Geliştirdiğin çözümü başka ekiplerin de kolayca uygulayabileceği kadar ölçeklenebilir kılan neydi?',
+      'Yayılım ve adaptasyon sürecinde diğer ekiplere nasıl destek oldun?',
+    ],
+    lookFor:
+      'Ölçeklenebilir sistem düşüncesi, sade dokümantasyon/eğitim aktarımı ve kendi ekibinin ötesinde kurumsal etki yaratma.',
+  },
+];

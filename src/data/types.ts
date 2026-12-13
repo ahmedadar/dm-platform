@@ -425,3 +425,120 @@ export interface DmDayStage {
   linkedLabel?: string;
 }
 
+// ---- Gelişmiş Aday Modülleri (STAR Probing, Kriz Simülatörü, Psikometrik & SJT, Alan Bilgisi) ----
+
+export interface StarProbePattern {
+  id: string;
+  pattern: string;
+  purpose: string;
+  candidateTip: string;
+}
+
+export interface StarImprovementQuestion {
+  id: string;
+  question: string;
+  probes: string[];
+  lookFor: string;
+}
+
+export interface CrisisStepOption {
+  id: string;
+  text: string;
+  consequence: string;
+  explanation: string;
+  quality: 1 | 2 | 3 | 4;
+}
+
+export interface CrisisStep {
+  stepNo: number;
+  timeLabel: string;
+  event: string;
+  question: string;
+  options: CrisisStepOption[];
+}
+
+export interface CrisisScenario {
+  id: string;
+  title: string;
+  category: string;
+  concepts: string[];
+  context: string;
+  stakeholders: string[];
+  operationalPoints: string[];
+  steps: CrisisStep[];
+  modelResponse: string;
+  communicationTemplate: string;
+  linkedCompetencyIds: string[];
+}
+
+export interface SjtOption {
+  id: 'A' | 'B' | 'C' | 'D';
+  text: string;
+  effectiveness: 1 | 2 | 3 | 4;
+  rationale: string;
+}
+
+export interface SjtScenario {
+  id: string;
+  title: string;
+  competencyLabel: string;
+  linkedCompetencyId: string;
+  context: string;
+  options: SjtOption[];
+}
+
+export type ConsistencyDimensionId =
+  | 'sorumluluk'
+  | 'stres-dayaniklilik'
+  | 'isbirligi'
+  | 'etki-liderlik'
+  | 'ogrenme-ceviklik'
+  | 'etik-tutarlilik';
+
+export interface ConsistencyDimension {
+  id: ConsistencyDimensionId;
+  name: string;
+  description: string;
+}
+
+export interface ConsistencyItem {
+  id: string;
+  dimensionId: ConsistencyDimensionId;
+  text: string;
+  reverse?: boolean;
+  pairId?: string;
+}
+
+export type AviationQuizTopic =
+  | 'aoc-ag'
+  | 'rampa-emniyet'
+  | 'yolcu-irrops'
+  | 'gha-paydas'
+  | 'liderlik-kriz';
+
+export interface AviationQuizQuestion {
+  id: string;
+  topic: AviationQuizTopic;
+  topicLabel: string;
+  question: string;
+  options: [string, string, string, string];
+  correctIndex: 0 | 1 | 2 | 3;
+  explanation: string;
+}
+
+export interface DelayCodeItem {
+  code: string;
+  group: string;
+  meaning: string;
+  stationExample: string;
+}
+
+export interface StationProcessCard {
+  id: string;
+  title: string;
+  category: string;
+  summary: string;
+  keyCheckpoints: string[];
+  linkedCompetencyIds: string[];
+}
+

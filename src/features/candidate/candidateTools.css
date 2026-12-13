@@ -879,6 +879,162 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* ---- Katman 1 Teşhis Kartları, Hedefli Sıkıştırma & Katman 2 AI Köprüsü ---- */
+
+.ct-diag-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.ct-diag-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  min-width: 0;
+}
+
+.ct-diag-card--ok {
+  background: var(--success-soft);
+  border-color: var(--success);
+}
+
+.ct-diag-card--warn {
+  background: var(--warning-soft);
+  border-color: var(--warning);
+}
+
+.ct-diag-card--risk {
+  background: var(--danger-soft);
+  border-color: var(--danger);
+}
+
+.ct-diag-card__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  color: var(--text);
+}
+
+.ct-diag-card__detail {
+  margin: 0;
+  font-size: var(--fs-sm);
+  line-height: var(--lh-body);
+  color: var(--text);
+}
+
+.ct-probe-box {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.ct-probe-box__title {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  color: var(--text);
+}
+
+.ct-ai-bridge {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  background: var(--accent-soft);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+}
+
+.ct-ai-bridge__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  flex: 1 1 240px;
+  min-width: 0;
+}
+
+.ct-ai-bridge__title {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  color: var(--accent);
+}
+
+/* ---- STAR Sıkıştırma & Geliştirme Soru Bankası (Sekme 2) ---- */
+
+.ct-bank-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.ct-bank-search {
+  flex: 1 1 260px;
+  min-width: 0;
+}
+
+.ct-bank-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.ct-bank-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  min-width: 0;
+}
+
+.ct-bank-card__title {
+  margin: 0;
+  font-size: var(--fs-md);
+  font-weight: 600;
+  line-height: var(--lh-snug);
+  color: var(--text);
+}
+
+.ct-bank-card__block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-body);
+  color: var(--text);
+}
+
+.ct-bank-card__label {
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  color: var(--accent);
+}
+
 /* ---- Duyarlı Yerleşim (375px mobil dahil sıfır yatay taşma) ---- */
 
 @media (max-width: 900px) {
@@ -890,7 +1046,9 @@
   .ct-form-grid,
   .ct-audit-summary,
   .ct-compare-grid,
-  .ct-day-grid {
+  .ct-day-grid,
+  .ct-diag-grid,
+  .ct-bank-grid {
     grid-template-columns: minmax(0, 1fr);
   }
 }
