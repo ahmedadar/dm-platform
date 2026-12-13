@@ -1,6 +1,6 @@
 # `ikdegerlendirme` → `dm-platform` Kapsamlı İnceleme ve Geri Bildirim Odaklı Entegrasyon Analizi
 
-> **İnceleme kapsamı:** `C:\Users\Ahmed Adar\Desktop\ai\ikdegerlendirme` altındaki iki bağımsız hazırlık sisteminin (**Sistem A:** `index.html`; **Sistem B:** `taurus-ac/`) salt-okunur mühendislik + öğrenme tasarımı analizi ve `dm-platform` (mevcut değerlendirici/İK çekirdeği + `src/data/types.ts` sözleşmesindeki 5 modüllü **Aday Hazırlık** bölümü) ile entegrasyon mimarisi.  
+> **İnceleme kapsamı:** `../ikdegerlendirme` altındaki iki bağımsız hazırlık sisteminin (**Sistem A:** `index.html`; **Sistem B:** `taurus-ac/`) salt-okunur mühendislik + öğrenme tasarımı analizi ve `dm-platform` (mevcut değerlendirici/İK çekirdeği + `src/data/types.ts` sözleşmesindeki 5 modüllü **Aday Hazırlık** bölümü) ile entegrasyon mimarisi.  
 > **İlke:** Local-first, sıfır backend, sıfır API maliyeti, doğrulanabilir veri, gizlilik ve telif güvenliği.
 
 ---
